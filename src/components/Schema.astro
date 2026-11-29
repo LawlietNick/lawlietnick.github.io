@@ -15,6 +15,7 @@ const {
   service,
   hasTranslation,
   translatedPath,
+  breadcrumbParent,
 } = Astro.props;
 
 const canonicalUrl = Astro.site
@@ -47,6 +48,7 @@ const schema = canonicalUrl
       pageImage,
       hasTranslation,
       translatedPath,
+      breadcrumbParent,
     })
   : undefined;
 const serializedSchema = schema
