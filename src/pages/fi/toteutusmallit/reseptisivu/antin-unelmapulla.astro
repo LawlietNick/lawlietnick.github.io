@@ -1,0 +1,583 @@
+---
+// Draft example for the recipe page template (/fi/toteutusmallit/reseptisivu/).
+// Listed in .gitignore; nothing links here yet.
+import Base from "../../../../layouts/Base.astro";
+import Breadcrumb from "../../../../components/Breadcrumb.astro";
+import PostHero from "../../../../components/PostHero.astro";
+import { isoDate } from "../../../../utils/schema.ts";
+import { Picture, getImage } from "astro:assets";
+import hero from "../../../../assets/recipes/antin-unelmapulla/hero-dream-buns-close-up.jpg";
+import taikina from "../../../../assets/recipes/antin-unelmapulla/01-dough-in-bowl.jpg";
+import pohja from "../../../../assets/recipes/antin-unelmapulla/02-dough-base-on-baking-tray.jpg";
+import kaulinta from "../../../../assets/recipes/antin-unelmapulla/03-rolling-out-dough.jpg";
+import voi from "../../../../assets/recipes/antin-unelmapulla/04-butter-spread-on-dough.jpg";
+import sokeri from "../../../../assets/recipes/antin-unelmapulla/05-sugar-sprinkled-on-butter.jpg";
+import siivut from "../../../../assets/recipes/antin-unelmapulla/06-bun-slices-on-tray.jpg";
+import uunissa from "../../../../assets/recipes/antin-unelmapulla/07-custard-buns-in-oven.jpg";
+import valmis from "../../../../assets/recipes/antin-unelmapulla/08-baked-dream-buns-on-tray.jpg";
+
+const title = "Äntin unelmapulla";
+const description = "Äitini unelmapulla teki kauppansa ala-asteen myyjäisissä. Pullapohja, voi-sokerikierteet ja vaniljakastike samalla pellillä. Valmis alle 1,5 tunnissa.";
+
+// Nutrition data per food: grams per one recipe unit, then per 100 g
+// [kcal, protein, carbs, fat, saturated fat, fibre, salt].
+// ponytail: typical values, not lab data, except Valio kevytmaito and Coop vaniljakastike (package labels).
+const foods = {
+  hiiva: { grams: 11, per100: [325, 40, 13, 7.6, 1, 27, 0.1] }, // 1 ps
+  maito: { grams: 103, per100: [46, 3.2, 4.8, 1.5, 0.9, 0, 0.1] }, // 1 dl, Valio kevytmaito 1,5 %
+  voi: { grams: 1, per100: [720, 0.6, 0.6, 80, 51, 0, 1.3] }, // 1 g, normaalisuolainen
+  muna: { grams: 55, per100: [140, 12.5, 0.4, 9.8, 2.8, 0, 0.35] }, // 1 kpl
+  sokeri: { grams: 85, per100: [400, 0, 100, 0, 0, 0, 0] }, // 1 dl
+  suola: { grams: 6, per100: [0, 0, 0, 0, 0, 0, 100] }, // 1 tl
+  jauho: { grams: 60, per100: [343, 11, 70, 1.5, 0.3, 3.5, 0] }, // 1 dl
+  vaniljasokeri: { grams: 4, per100: [392, 0, 98, 0, 0, 0, 0] }, // 1 tl
+  // Coop's label is for the prepared sauce, so the custard milk carries powder + milk (260 g per 2,5 dl)
+  kastike: { grams: 104, per100: [84, 2.7, 15, 1.3, 0.9, 0, 0.16] }, // 1 dl valmista kastiketta
+};
+
+// [määrä, yksikkö, aines, etuliite, ravintoavain]; määrä null = ei skaalaudu, avain null = sisältyy toiseen riviin
+const ingredients = [
+  { name: "Pohja", items: [
+    [1, "ps", "kuivahiivaa", null, "hiiva"],
+    [2.5, "dl", "42-asteista maitoa", null, "maito"],
+    [150, "g", "sulatettua voita", null, "voi"],
+    [2, "", "kananmunaa", null, "muna"],
+    [0.5, "dl", "sokeria", null, "sokeri"],
+    [0.5, "tl", "suolaa", null, "suola"],
+    [10, "dl", "vehnäjauhoja", "n.", "jauho"],
+  ] },
+  { name: "Kuorrute", items: [
+    [1, "ps", "vaniljakastikejauhetta (esim. Coop)", null, null],
+    [2.5, "dl", "maitoa", null, "kastike"],
+  ] },
+  { name: "Täyte", items: [
+    [100, "g", "voita", null, "voi"],
+    [1.5, "dl", "sokeria", null, "sokeri"],
+    [2, "tl", "vaniljasokeria", "n.", "vaniljasokeri"],
+  ] },
+];
+
+// Minutes: hands-on work, rising and baking. Total = all three.
+const times = { work: 30, rise: 40, bake: 15 };
+const iso = (min) => `PT${min >= 60 ? `${Math.floor(min / 60)}H` : ""}${min % 60 ? `${min % 60}M` : ""}`;
+const total = times.work + times.rise + times.bake;
+const clock = (min) => (min >= 60 ? `${Math.floor(min / 60)} h ${min % 60} min` : `${min} min`);
+
+const steps = [
+  { name: "Pohja", items: [
+    ["Liuota hiiva", "Sekoita kuivat aineet keskenään, mutta jätä hiiva pois. Lämmitä maito 42-asteiseksi, lisää hiiva ja anna sen liueta hetki."],
+    ["Sekoita ja kohota", `Kaada maito-hiivaseos kuivien aineiden joukkoon. Lisää sulatettu voi ja kananmunat. Sekoita taikina tasaiseksi. Anna kohota noin ${times.rise} minuuttia.`],
+  ] },
+  { name: "Pelti ja kastike", items: [
+    ["Kaulitse pohja ja tee kastike", "Laita uuni lämpenemään 225 asteeseen. Jaa taikina kahteen osaan ja kaulitse toinen osa tasaiseksi pellille. Valmista vaniljakastike sekoittamalla jauhe 2,5 desilitraan maitoa."],
+  ] },
+  { name: "Täyte", items: [
+    ["Levitä voi ja sokeri", "Kaulitse taikinan toinen osa levyksi. Sekoita täytteen sokerit keskenään. Levitä voi levylle ja ripottele suurin osa sokerisekoituksesta sen päälle."],
+    ["Rullaa ja leikkaa", "Kääri taikina tiukaksi rullaksi ja leikkaa siitä sormenpaksuisia siivuja."],
+  ] },
+  { name: "Kokoaminen ja paisto", items: [
+    ["Kokoa pelti", "Aseta siivut pellillä olevan taikinan päälle leikkauspuoli ylöspäin ja hieman kallelleen. Kaada vaniljakastike enimmäkseen siivujen päälle ja ripottele loput sokerisekoituksesta pinnalle."],
+    ["Paista", `Paista uunin keskitasossa noin ${times.bake} minuuttia, kunnes pinta on hieman ruskistunut ja saanut väriä.`],
+  ] },
+  { name: "Valmis", items: [
+    ["Anna jäähtyä", "Odota, että pulla jäähtyy, ja nauti."],
+  ] },
+];
+
+// Built from the ingredient list: change an amount there and the nutrition follows
+// [grams in the recipe, ...per 100 g values]
+const nutritionBasis = ingredients
+  .flatMap((group) => group.items)
+  .filter((item) => item[4])
+  .map(([amount, , , , key]) => [amount * foods[key].grams, ...foods[key].per100]);
+const totalGrams = nutritionBasis.reduce((sum, [g]) => sum + g, 0);
+// One pan is cut 4 × 6. Calories per piece are the same raw or baked: baking drops water, not energy.
+const pieces = 24;
+const per100 = (i) => nutritionBasis.reduce((sum, row) => sum + (row[0] * row[i]) / 100, 0) / totalGrams * 100;
+const dec = (n) => new Intl.NumberFormat("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
+const kcalPerPiece = Math.round((per100(1) * totalGrams) / 100 / pieces);
+// [label, column in nutritionBasis, unit]; each tile shows per 100 g and per piece
+const perPiece = (i) => (per100(i) * totalGrams) / 100 / pieces;
+const fmt = (n, unit) => (unit === "kcal" ? `${Math.round(n)} kcal` : `${dec(n)} g`);
+const nutrition = [
+  ["Energia", 1, "kcal"],
+  ["Proteiini", 2, "g"],
+  ["Hiilihydraatti", 3, "g"],
+  ["Rasva", 4, "g"],
+  ["Tyydyttynyt rasva", 5, "g"],
+  ["Ravintokuitu", 6, "g"],
+  ["Suola", 7, "g"],
+].map(([label, i, unit]) => ({ label, per100: fmt(per100(i), unit), perPiece: fmt(perPiece(i), unit) }));
+
+const heroAlt = "Paistettuja unelmapullia vaniljakastikkeessa pellillä läheltä kuvattuna";
+
+// Photos per step number, in the order they were taken
+const photos = {
+  2: [{ src: taikina, alt: "Pullataikina teräskulhossa" }],
+  3: [{ src: pohja, alt: "Puolet taikinasta kaulittuna leivinpaperin päälle pellille" }],
+  4: [
+    { src: kaulinta, alt: "Taikinan toista osaa kaulitaan levyksi pöydällä" },
+    { src: voi, alt: "Taikinalevy, jonka päälle on levitetty voita" },
+    { src: sokeri, alt: "Voin päälle ripoteltu sokerisekoitus" },
+  ],
+  6: [{ src: siivut, alt: "Pullasiivut aseteltuina pellillä olevan taikinan päälle" }],
+  7: [
+    { src: uunissa, alt: "Pelti uunissa, siivujen päällä vaniljakastiketta" },
+  ],
+  8: [{ src: valmis, alt: "Valmis pellillinen unelmapullia, pinta hieman ruskistunut", large: true }],
+};
+
+const num = (n) => new Intl.NumberFormat("fi-FI", { maximumFractionDigits: 2 }).format(n);
+const amountText = ([n, unit, , prefix]) => n == null ? "" : [prefix, num(n), unit].filter(Boolean).join(" ");
+const lineText = (item) => [amountText(item), item[2]].filter(Boolean).join(" ");
+
+// Step numbers run on across groups, like the printed recipe
+let n = 0;
+const numbered = steps.map((group) => ({ ...group, start: n + 1, items: group.items.map(([name, text]) => ({ name, text, n: ++n })) }));
+
+// Recipe JSON-LD from the same data the page renders, so the two cannot drift.
+// ponytail: own <script> block, not part of the shared @graph in schema.ts; move it there when recipes become a content type.
+const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://karppinen.one").href;
+const abs = (img) => new URL(img.src, canonical).href;
+// Google asks for 16:9, 4:3 and 1:1 versions of the dish photo
+const heroCrops = await Promise.all(
+  [[1600, 900], [1600, 1200], [1500, 1500]].map(([width, height]) => getImage({ src: hero, width, height, fit: "cover", format: "jpg" })),
+);
+const stepImage = Object.fromEntries(
+  // one URL per step, as in Google's example; with several photos (step 4) the first one
+  await Promise.all(Object.entries(photos).map(async ([n, list]) => [n, abs(await getImage({ src: list[0].src, width: 1200, format: "jpg" }))])),
+);
+// Article-style hero: PostHero takes a URL string, so hand it a generated crop
+const heroPanel = await getImage({ src: hero, width: 1200, height: 706, fit: "cover", format: "webp" });
+// Hero lede is longer than the meta/schema description on purpose
+const lede = "Änti on äitini, ja tämä on hänen reseptinsä. Unelmapulla teki kauppansa varsinkin ala-asteen myyjäisissä. Pehmeä pohja, kullanruskeat voi-sokerikierteet ja vaniljakastike kierteiden välissä, kaikki samalla pellillä. Ohje käskee odottamaan, että pulla jäähtyy. Se on reseptin vaikein vaihe.";
+const published = "2026-11-29";
+// shown on the page and in the schema from the same values; keywords don't repeat category or cuisine
+const category = "Leivonnaiset";
+const cuisine = "Suomalainen";
+const keywords = ["pulla", "vaniljakastike", "pellillinen", "myyjäiset"];
+const heroFm = { title, description: lede, date: published, image: heroPanel.src, imageAlt: heroAlt, imageCredit: "Kuvat: Niko Karppinen" };
+const valmisFull = await getImage({ src: valmis, width: 2000, format: "jpg" });
+const recipe = {
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": `${canonical}#recipe`,
+  name: title,
+  // same text as the visible hero lede; the short `description` stays for meta tags
+  description: lede,
+  inLanguage: "fi",
+  // the recipe is Änti's; Niko publishes the page. Änti has no page of her own, so no @id
+  author: { "@type": "Person", name: "Änti" },
+  publisher: { "@id": new URL("/#person", canonical).href },
+  datePublished: isoDate(published),
+  mainEntityOfPage: { "@id": canonical },
+  image: heroCrops.map(abs),
+  prepTime: iso(times.work),
+  cookTime: iso(times.bake),
+  totalTime: iso(total),
+  recipeYield: String(pieces),
+  recipeCategory: category,
+  recipeCuisine: cuisine,
+  keywords: keywords.join(", "),
+  // per piece, as on the page. Google's recipe docs name only nutrition.calories; the other
+  // nutrients stay on the page but out of the markup.
+  nutrition: {
+    "@type": "NutritionInformation",
+    servingSize: "1 pala",
+    calories: `${kcalPerPiece} calories`,
+  },
+  recipeIngredient: ingredients.flatMap((g) => g.items.map(lineText)),
+  recipeInstructions: numbered.map((g) => ({
+    "@type": "HowToSection",
+    name: g.name,
+    itemListElement: g.items.map((s) => ({
+      "@type": "HowToStep",
+      name: s.name,
+      text: s.text,
+      url: `${canonical}#vaihe-${s.n}`,
+      ...(stepImage[s.n] && { image: stepImage[s.n] }),
+    })),
+  })),
+};
+---
+
+<Base noindex breadcrumbParent={{ name: "Reseptisivu", path: "/fi/toteutusmallit/reseptisivu/" }} primaryCategory="seo" title={title} description={description} alternate={{ lang: "en", href: "/templates/", translated: false }}>
+  <script type="application/ld+json" set:html={JSON.stringify(recipe).replace(/</g, "\\u003c")} />
+
+  <Breadcrumb
+    fi
+    crumbs={[
+      { label: "Etusivu", href: "/fi/", icon: true },
+      { label: "Toteutusmallit", href: "/fi/toteutusmallit/" },
+      { label: "Reseptisivu", href: "/fi/toteutusmallit/reseptisivu/" },
+      { label: title },
+    ]}
+  />
+
+  <article class="recipe wide-band" data-recipe>
+    <PostHero fm={heroFm} fi aboutHref="/fi/minusta/" />
+
+    <div class="recipe__grid">
+      <section class="recipe__ingredients" aria-labelledby="ainekset">
+        <h2 id="ainekset">Ainekset</h2>
+
+        <div class="recipe__yield-row">
+        <div class="recipe__yield" role="group" aria-label="Pellien määrä">
+          <button type="button" class="recipe__yield-btn" data-yield="-1" aria-label="Vähennä yksi pelti" disabled>−</button>
+          <output data-yield-out aria-live="polite">1 pelti</output>
+          <button type="button" class="recipe__yield-btn" data-yield="1" aria-label="Lisää yksi pelti">+</button>
+        </div>
+        <p class="recipe__pieces" data-pieces={pieces}>{pieces} palaa</p>
+        </div>
+
+        {ingredients.map((group) => (
+          <>
+            <h3>{group.name}</h3>
+            <ul class="recipe__list">
+              {group.items.map((item) => (
+                <li>
+                  <span class="recipe__amount" data-amount={item[0] ?? ""} data-unit={item[1]} data-prefix={item[3] ?? ""}>{amountText(item)}</span>
+                  <span data-name>{item[2]}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ))}
+      </section>
+
+      <section class="recipe__steps" aria-labelledby="valmistus">
+        <h2 id="valmistus">Valmistus</h2>
+        <p class="recipe__time"><strong>Valmistusaika: {clock(total)}</strong> <span>aktiivinen {clock(times.work)} / passiivinen {clock(times.rise + times.bake)}</span></p>
+        <p class="recipe__time"><span>Ruokalaji: {category} · Keittiö: {cuisine} · Hakusanat: {keywords.join(", ")}</span></p>
+        <p class="recipe__hint">Napauta vaiheen numeroa, kun vaihe on tehty.</p>
+        {numbered.map((group) => (
+          <>
+            <h3>{group.name}</h3>
+            <ol class="recipe__steplist" start={group.start}>
+              {group.items.map((step) => (
+                <li id={`vaihe-${step.n}`}>
+                  <button type="button" class="recipe__num" aria-pressed="false" aria-label={`Merkitse vaihe ${step.n} tehdyksi`}>{step.n}</button>
+                  <div>
+                    <p class="recipe__stepname">{step.name}</p>
+                    <p>{step.text}</p>
+                    {photos[step.n]?.some((photo) => !photo.large) && (
+                      <div class="recipe__photos">
+                        {photos[step.n].filter((photo) => !photo.large).map((photo) => (
+                          <Picture src={photo.src} alt={photo.alt} formats={["avif", "webp"]} widths={[300, 600]} sizes="(min-width: 48rem) 14rem, 45vw" />
+                        ))}
+                      </div>
+                    )}
+                    {photos[step.n]?.filter((photo) => photo.large).map((photo) => (
+                      <figure class="recipe__large" data-image-modal={valmisFull.src} data-image-caption={photo.alt}>
+                        <Picture src={photo.src} alt={photo.alt} formats={["avif", "webp"]} widths={[600, 1000, 1400]} sizes="(min-width: 48rem) 40rem, 85vw" />
+                      </figure>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </>
+        ))}
+      </section>
+    </div>
+
+    <section class="recipe__nutrition" aria-labelledby="ravintosisalto">
+      <h2 id="ravintosisalto">Ravintosisältö</h2>
+      <p class="recipe__hint">Arvot 100 grammaa ja yhtä palaa (1/{pieces} pellistä) kohden.</p>
+      <dl class="recipe__nutri">
+        {nutrition.map((row) => (
+          <div>
+            <dt>{row.label}</dt>
+            <dd><span>100 g</span> {row.per100}</dd>
+            <dd><span>Pala</span> {row.perPiece}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="recipe__hint">Tiedot ovat suuntaa antavia. Ne on laskettu ainesten painosta ennen paistoa. Maidon ja vaniljakastikkeen arvot ovat pakkauksista, muiden ainesten tyypillisiä arvoja.</p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .recipe__grid {
+    display: grid;
+    gap: 2.5rem;
+    margin-block: 1.5rem 4rem;
+  }
+
+  .recipe__grid > * { min-inline-size: 0; }
+
+  @media (min-width: 48rem) {
+    .recipe__grid { grid-template-columns: minmax(16rem, 2fr) 3fr; }
+    /* ponytail: not sticky; the list (~900 px) is taller than most screens and an inner scroll felt intrusive */
+    .recipe__ingredients { align-self: start; }
+  }
+
+  .recipe__ingredients {
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
+  }
+
+  .recipe h2 { margin-top: 0; }
+  .recipe h3 {
+    margin-block: 2rem 0.75rem;
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: var(--font-weight-bold);
+  }
+
+  /* pill stepper: round − and + inside one rounded frame */
+  .recipe__yield-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  .recipe__pieces {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--font-size-ui-sm);
+  }
+
+  .recipe__yield {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 25%, var(--bg));
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+  }
+
+  .recipe__yield output {
+    min-inline-size: 0;
+    flex: 0 1 5.5rem;
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: var(--font-weight-medium);
+  }
+
+  .recipe__yield-btn {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-surface);
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 25%, transparent);
+    color: var(--accent);
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .recipe__yield-btn:hover:not(:disabled) { background: var(--color-accent-soft); }
+
+  .recipe__yield-btn:disabled {
+    box-shadow: none;
+    color: var(--muted);
+    cursor: default;
+  }
+
+  .recipe__yield-btn:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .recipe__hint {
+    color: var(--muted);
+    font-size: var(--font-size-ui-sm);
+  }
+
+  .recipe__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .recipe__list li {
+    display: grid;
+    grid-template-columns: clamp(4.5rem, 25vw, 6.5rem) minmax(0, 1fr);
+    gap: 1rem;
+    overflow-wrap: anywhere;
+    align-items: baseline;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  }
+
+  .recipe__amount { white-space: nowrap; }
+
+  .recipe__steplist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .recipe__steplist li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+    align-items: start;
+    margin-bottom: 1rem;
+  }
+
+  .recipe__steplist p { margin: 0.35rem 0 0; }
+  .recipe__steplist .recipe__stepname { font-weight: 700; }
+
+  .recipe__time {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .recipe__time span {
+    color: var(--muted);
+    font-size: var(--font-size-ui-sm);
+  }
+
+  .recipe__large { margin: 0.75rem 0 0; }
+
+  .recipe__large :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--radius-md, 0.5rem);
+  }
+
+  .recipe__nutrition { margin-bottom: 4rem; text-align: center; }
+
+  .recipe__nutri {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+    gap: 0.75rem;
+    margin: 1.25rem 0 1rem;
+  }
+
+  .recipe__nutri div {
+    display: grid;
+    align-content: center;
+    gap: 0.35rem;
+    padding: 1rem 0.5rem;
+    border-radius: var(--radius-lg, 0.75rem);
+    background: var(--color-surface);
+  }
+
+  .recipe__nutri dt {
+    color: var(--accent);
+    font-size: var(--font-size-ui-sm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .recipe__nutri dd {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .recipe__nutri dd span {
+    color: var(--muted);
+    font-size: var(--font-size-ui-sm);
+  }
+
+  .recipe__photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(7.5rem, 100%), 1fr));
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  /* site CSS sets picture to display: contents, which would make each <source> a grid cell */
+  .recipe__photos :global(picture) { display: block; }
+
+  .recipe__photos :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-md, 0.5rem);
+  }
+
+  .recipe__num {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+  }
+
+  .recipe__num:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* done = filled circle with a check, plus muted struck text: not colour alone */
+  .recipe__num[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0;
+  }
+
+  .recipe__num[aria-pressed="true"]::after {
+    content: "✓";
+    font-size: 1rem;
+  }
+
+  .recipe__steplist li:has([aria-pressed="true"]) p {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  @media print {
+    .recipe__yield, .recipe__hint { display: none; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector("[data-recipe]");
+  if (root) {
+    const num = (n) => new Intl.NumberFormat("fi-FI", { maximumFractionDigits: 2 }).format(n);
+    const out = root.querySelector("[data-yield-out]");
+    const piecesOut = root.querySelector("[data-pieces]");
+    let pans = 1;
+
+    // Yield: every amount is multiplied by the number of pans (1–4)
+    const render = () => {
+      out.textContent = pans === 1 ? "1 pelti" : `${pans} peltiä`;
+      // the limits are 1 and 4 pans: say so by disabling the button instead of ignoring the click
+      const [less, more] = root.querySelectorAll("[data-yield]");
+      const focused = document.activeElement;
+      less.disabled = pans === 1;
+      more.disabled = pans === 4;
+      // a disabled button drops keyboard focus; hand it to the other one
+      if (focused === less && less.disabled) more.focus();
+      if (focused === more && more.disabled) less.focus();
+      piecesOut.textContent = `${Number(piecesOut.dataset.pieces) * pans} palaa`;
+      root.querySelectorAll("[data-amount]").forEach((el) => {
+        const base = el.dataset.amount;
+        if (!base) return;
+        el.textContent = [el.dataset.prefix, num(Number(base) * pans), el.dataset.unit].filter(Boolean).join(" ");
+      });
+    };
+    root.querySelectorAll("[data-yield]").forEach((button) => button.addEventListener("click", () => {
+      pans = Math.min(4, Math.max(1, pans + Number(button.dataset.yield)));
+      render();
+    }));
+
+    // Steps: the number button toggles done
+    root.querySelectorAll(".recipe__num").forEach((button) => button.addEventListener("click", () => {
+      button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+    }));
+  }
+</script>

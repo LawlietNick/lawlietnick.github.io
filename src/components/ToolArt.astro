@@ -97,6 +97,18 @@ const { name } = Astro.props;
     </div>
   )}
 
+  {name === "recipe" && (
+    <div class="rc">
+      <div class="rc__card">
+        <span class="bar" style="width: 55%"></span>
+        <div class="rc__row"><span class="rc__qty"></span><span class="bar" style="width: 70%"></span></div>
+        <div class="rc__row"><span class="rc__qty"></span><span class="bar" style="width: 50%"></span></div>
+        <div class="rc__row"><span class="rc__qty"></span><span class="bar" style="width: 62%"></span></div>
+        <div class="rc__step"><span class="rc__num">1</span><span class="bar" style="width: 60%"></span></div>
+      </div>
+    </div>
+  )}
+
   {name === "campaign" && (
     <div class="cc">
       <div class="cc__parts">
@@ -288,6 +300,15 @@ const { name } = Astro.props;
   .fe__arrow::after { content: ""; position: absolute; right: 0; top: 50%; width: 0.6em; height: 0.6em; border: solid var(--accent); border-width: 2px 2px 0 0; translate: 0 -50%; rotate: 45deg; }
   .fe__event { display: grid; place-items: center; width: 4.6em; height: 4.6em; border-radius: 50%; background: var(--soft); color: var(--accent); font: 600 1.3em/1 ui-monospace, "SFMono-Regular", Menlo, monospace; }
   :global(.tk-tile:is(:hover, :focus-visible)) .fe__arrow { width: 3.2em; }
+
+  /* ---------- recipe (recipe page template): ingredient rows and a numbered step ---------- */
+  .rc__card { width: 13em; padding: 1.2em; border-radius: 1em; display: flex; flex-direction: column; gap: 0.7em; background: var(--paper); border: 1px solid var(--line); }
+  .rc__row, .rc__step { display: flex; align-items: center; gap: 0.6em; }
+  .rc__row .bar, .rc__step .bar { flex: none; }
+  .rc__qty { flex: none; width: 1.6em; height: 0.5em; border-radius: 99px; background: var(--soft); }
+  .rc__step { margin-top: 0.3em; }
+  .rc__num { display: grid; place-items: center; flex: none; width: 1.8em; height: 1.8em; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font: 600 0.8em/1 ui-monospace, "SFMono-Regular", Menlo, monospace; transition: background-color var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard); }
+  :global(.tk-tile:is(:hover, :focus-visible)) .rc__num { background: var(--accent); color: var(--bg); }
 
   /* ---------- continuous idle motion, home page band only (compact tiles) ---------- */
   @keyframes art-float { to { transform: translateY(-0.35em); } }

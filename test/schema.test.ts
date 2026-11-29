@@ -328,6 +328,13 @@ test("article breadcrumbs include the visible hierarchy and omit the final item 
   ]);
 });
 
+test("a nested page puts its parent page between the hub and itself", () => {
+  const path = "/fi/toteutusmallit/reseptisivu/esimerkki/";
+  const items = breadcrumbs(path, url(path), "Esimerkki", "fi", { name: "Reseptisivu", path: "/fi/toteutusmallit/reseptisivu/" });
+  assert.deepEqual(items.map((i) => i.name), ["Etusivu", "Toteutusmallit", "Reseptisivu", "Esimerkki"]);
+  assert.equal(items[2].url, url("/fi/toteutusmallit/reseptisivu/"));
+});
+
 test("posts belong to a language-specific Blog; WebPage stays part of the WebSite", () => {
   const post = (path, language, extra = {}) => graph({
     canonicalUrl: url(path),

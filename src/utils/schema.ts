@@ -46,6 +46,9 @@ export type SchemaOptions = {
   // relationships can't drift from what the page actually links to.
   hasTranslation?: boolean;
   translatedPath?: string;
+  // A page nested under another content page (not just a hub) names that parent here,
+  // so the BreadcrumbList matches the visible trail. `path` is site-relative.
+  breadcrumbParent?: { name: string; path: string };
 };
 
 type JsonLdNode = Record<string, unknown>;
@@ -142,6 +145,7 @@ export function breadcrumbs(
   canonicalUrl: string,
   title: string,
   language: Language,
+  parent?: { name: string; path: string },
 ): Breadcrumb[] {
   const fi = language === "fi";
   const result: Breadcrumb[] = [{ name: fi ? "Etusivu" : "Home", url: fi ? `${SITE_URL}fi/` : SITE_URL }];
@@ -160,6 +164,7 @@ export function breadcrumbs(
       break;
     }
   }
+  if (parent) result.push({ name: parent.name, url: absoluteUrl(parent.path) });
   if (pathname !== "/" && pathname !== "/fi/") result.push({ name: title });
   return result;
 }
@@ -273,7 +278,7 @@ export function buildSchemaGraph(options: SchemaOptions) {
     graph.push({
       "@type": "BreadcrumbList",
       "@id": breadcrumbId,
-      itemListElement: breadcrumbs(pathname, canonicalUrl, title, language).map((item, index, all) => compact({
+      itemListElement: breadcrumbs(pathname, canonicalUrl, title, language, options.breadcrumbParent).map((item, index, all) => compact({
         "@type": "ListItem",
         position: index + 1,
         item: index === all.length - 1 && all.length > 1 ? undefined : item.url,
