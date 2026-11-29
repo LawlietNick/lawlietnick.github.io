@@ -147,9 +147,9 @@ const socialTool = classification.pageType === "tool"
   ? allInteractiveTools.find((tool) => tool[toolLanguage] && (tool[toolLanguage].slug ?? tool.slug) === toolSlug)
   : undefined;
 const toolImage = socialTool ? `/images/og/${toolLanguage}-${toolSlug}.jpeg` : undefined;
-// Explicit page images retain priority.
+// Explicit page images retain priority; .astro pages without frontmatter pass `ogImage`.
 const ogImage = Astro.site
-  ? new URL(fm?.image ?? toolImage ?? (fi ? "/images/og/og-default-fi.jpeg" : "/images/og/og-default.jpeg"), Astro.site).href
+  ? new URL(fm?.image ?? Astro.props.ogImage ?? toolImage ?? (fi ? "/images/og/og-default-fi.jpeg" : "/images/og/og-default.jpeg"), Astro.site).href
   : undefined;
 const ogUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
