@@ -1,5 +1,6 @@
 import type { APIContext } from "astro";
 import { getCollection } from "astro:content";
+import { interactiveTools } from "../data/interactive-tools.js";
 import { authorName, siteConfig, siteName } from "../data/site.js";
 import { feedDate, selectFeedEntries } from "./feed-entries.ts";
 import { categoryTerm, escapeXml, imageMimeType } from "./feed-xml.ts";
@@ -8,7 +9,7 @@ import { isoDate } from "./schema.ts";
 export type FeedLang = "en" | "fi";
 
 interface FeedSource {
-  collection: "blog" | "blogFi";
+  collection: "blog" | "blogFi" | "templates" | "templatesFi";
   urlPrefix: string; // entry URL = urlPrefix + entry.id + "/"
 }
 
@@ -19,10 +20,11 @@ interface FeedConfig {
   description: string;
   rights: string;
   sources: FeedSource[];
+  toolsPrefix: string;
 }
 
 // All per-language feed configuration in one place.
-// A future content type (templates, tools, case studies …) = one collection in
+// A future markdown content type (case studies …) = one collection in
 // src/content.config.ts + one source line per language here.
 const FEEDS: Record<FeedLang, FeedConfig> = {
   en: {
@@ -31,7 +33,11 @@ const FEEDS: Record<FeedLang, FeedConfig> = {
     language: "en",
     description: "Analytics professional. I turn messy data into decisions.",
     rights: "All rights reserved.",
-    sources: [{ collection: "blog", urlPrefix: "/blog/" }],
+    sources: [
+      { collection: "blog", urlPrefix: "/blog/" },
+      { collection: "templates", urlPrefix: "/templates/" },
+    ],
+    toolsPrefix: "/tools/",
   },
   fi: {
     path: "/fi/atom.xml",
@@ -39,7 +45,11 @@ const FEEDS: Record<FeedLang, FeedConfig> = {
     language: "fi",
     description: "Analytiikan ammattilainen. Käännän sotkuisen datan päätöksiksi.",
     rights: "Kaikki oikeudet pidätetään.",
-    sources: [{ collection: "blogFi", urlPrefix: "/fi/blog/" }],
+    sources: [
+      { collection: "blogFi", urlPrefix: "/fi/blog/" },
+      { collection: "templatesFi", urlPrefix: "/fi/toteutusmallit/" },
+    ],
+    toolsPrefix: "/fi/tyokalut/",
   },
 };
 
@@ -60,7 +70,22 @@ export async function feedResponse(context: APIContext, lang: FeedLang): Promise
       ),
     )
   ).flat();
-  const items = selectFeedEntries(sourced);
+  // Interactive tools are .astro pages: their feed fields come from interactive-tools.js.
+  const tools = interactiveTools
+    .filter((tool) => tool[lang])
+    .map((tool) => ({
+      data: {
+        title: tool[lang]!.title,
+        description: tool[lang]!.summary,
+        date: new Date(tool.date),
+        tags: [] as string[],
+        draft: false,
+        image: undefined as string | undefined,
+      },
+      entry: { id: (tool[lang] as { slug?: string }).slug ?? tool.slug },
+      source: { urlPrefix: config.toolsPrefix },
+    }));
+  const items = selectFeedEntries([...sourced, ...tools], { limit: 50 });
   if (items.length === 0) throw new Error(`Atom feed ${config.path} has no publishable entries.`);
 
   const entries = items.map(({ data, entry, source }) => {
