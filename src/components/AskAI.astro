@@ -7,8 +7,8 @@ import { siteConfig } from "../data/site.js";
 const { url, title, fi = false } = Astro.props;
 const sourceHref = `https://www.google.com/preferences/source?q=${new URL(Astro.site ?? siteConfig.url).host}`;
 const source = fi
-  ? { text: "Lisää Karppinen.one lähteeksesi", label: "Lisää lähteeksi", aria: "Lisää Karppinen.one ensisijaiseksi lähteeksi Google-haussa" }
-  : { text: "Add Karppinen.one as a source", label: "Add as source", aria: "Add Karppinen.one as a preferred source in Google Search" };
+  ? { text: "Lisää Karppinen.one suosikkeihin", label: "Lisää suosikkeihin", aria: "Lisää Karppinen.one suosikkeihin Google-haussa" }
+  : { text: "Add Karppinen.one to your favorites", label: "Add to favorites", aria: "Add Karppinen.one to your Google Search favorites" };
 const label = fi ? "Pyydä tekoälyä tiivistämään:" : "Ask AI to summarize:";
 const open = fi ? "Avaa" : "Open";
 
