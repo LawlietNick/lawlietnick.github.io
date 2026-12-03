@@ -24,7 +24,7 @@ citations:
     url: "https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_debug_renderer_info"
 ---
 
-Mistä tiedämme, onko verkkosivustolla vieraileva käyttäjä ihminen, botti vai tekoälyagentti? Selain ei välttämättä ole kovin yhteistyöhaluinen asian selvittämisessä. Kokosin kokeeksi skriptin, joka pisteyttää selaimesta löytyviä signaaleja. Voit aloittaa tutkimukset omasta selaimestasi.
+Selain kertoo vähän siitä, onko sivustolla vieraileva käyttäjä ihminen, botti vai tekoälyagentti. Kirjoitin skriptin, joka pisteyttää 10 selainsignaalia, jotta näkisin, paljonko niistä on hyötyä. Voit aloittaa omasta selaimestasi.
 
 ## Testaa omalla selaimellasi
 
@@ -228,7 +228,7 @@ Kun tarkistuksia voitiin tehdä, nolla pistettä kertoo, ettei niissä havaittu 
 
 Skripti tarkistaa 10 signaalia ja raportoi jokaisen tarkistuksen tuloksen erikseen. Samasta havainnosta saa pisteet vain kerran. Skripti suoritetaan kerran sivulatausta kohden, vaikka se olisi lisätty sivulle kahdesti.
 
-Molemmissa asennustavoissa käytetään samaa koodia. Asennustapa vaikuttaa siihen, missä vaiheessa sivun latausta skripti suoritetaan.
+Asennustapa vaikuttaa siihen, missä vaiheessa sivun latausta skripti suoritetaan.
 
 ### Asennus sivuston koodiin
 
@@ -477,8 +477,6 @@ Jokaisella tarkistuksella on kolme mahdollista tulosta: `true` (signaali havaitt
 | Playwright tai Selenium | 5 | `likely_automated` | `webdriver`, kun automaatiolippu on käytössä |
 | Headless-selain, SwiftShader ja koko näytön kokoinen ikkuna | 12 | `likely_automated` | `headless_ua`, `software_gpu`, `window_equals_screen` |
 
-Todelliset pisteet riippuvat selaimessa havaituista signaaleista.
-
 ## Google Tag Managerin muuttujat
 
 Luo GTM:ään alla olevat Data Layer Variable -muuttujat. Valitse kullekin muuttujalle kohdassa **Data Layer Version** arvo **2**.
@@ -566,9 +564,7 @@ Tarkastele luokituksia yhdessä muiden tietojen kanssa:
 
 WebDriver on selaimen standardoitu automaatiosignaali. RTT puolestaan pyöristetään 25 millisekunnin tarkkuuteen, joten sille annetaan vain yksi piste. WebGL-tarkistus voi jäädä tekemättä selaimen tietosuoja-asetusten takia.
 
-Painoarvoja ja kynnysarvoja ei ole vielä testattu oikealla datalla. Selvitä ennen tuotantokäyttöä, mitä tietosuojavaatimuksia selaintietojen lukemiseen liittyy ja hidastaako skripti sivua. Arvioi suostumuksen tarve myös silloin, kun skripti ei käytä evästeitä.
-
-Voit käyttää havaintoja Google Tag Managerissa ja tarkistaa kynnysarvot myöhemmin kertyneen datan perusteella.
+Painoarvoja ja kynnysarvoja ei ole vielä testattu oikealla datalla. Ennen tuotantokäyttöä selvitä, mitä tietosuojavaatimuksia selaintietojen lukemiseen liittyy, tarvitaanko suostumus silloinkin, kun skripti ei käytä evästeitä, ja hidastaako skripti sivua.
 
 ## Miksi skripti ei tunnista agentin ohjaamaa selainta?
 
@@ -576,11 +572,7 @@ Testasin skriptiä Ego Lite -selaimella, jota tekoälyagentti ohjasi.
 
 Kun skripti oli sivun koodissa, agentin selain sai kaikilla kolmella käynnillä 0 pistettä ja luokituksen `no_signals`. Selain ei ilmoittanut olevansa automaation ohjauksessa. Sen user agent -merkkijonossa ei ollut `HeadlessChrome`-tunnistetta, ja selain piirsi grafiikan näytönohjaimella.
 
-Skripti tarkistaa selainympäristön ominaisuuksia, eikä se näissä testeissä tunnistanut agentin ohjaamaa selainta automaatioksi. Käyttäytymiseen perustuvat signaalit vaatisivat erillisiä tarkistuksia.
-
-Skriptissä on puutteita, joihin en ole vielä keksinyt järkevää ratkaisua. Agentin ohjaama selain näyttää ympäristöltään tavalliselta selaimelta, joten eron pitäisi löytyä siitä, miten sivua käytetään.
-
-Yksi vaihtoehto on lähettää klikkauksen mukana tieto siitä, miten klikkaus tehtiin:
+Skripti tarkistaa vain selainympäristöä, ja näissä testeissä se näytti tavalliselta. Agentin tunnistaminen vaatisi signaaleja siitä, miten sivua käytetään. En ole löytänyt sellaista, johon luottaisin yksinään, mutta katsoin, mitä klikkaus voisi kertoa:
 
 - `isTrusted` kertoo, tuliko klikkaus käyttäjän syötteestä vai sivun skriptin `element.click()`-kutsusta.
 - `pointerType` kertoo, käytettiinkö hiirtä, kosketusta vai kynää.

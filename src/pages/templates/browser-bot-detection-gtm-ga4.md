@@ -24,7 +24,7 @@ citations:
     url: "https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_debug_renderer_info"
 ---
 
-How can you tell whether a visitor is a person, a bot, or an AI agent? The browser turns out to be a reluctant witness. I put together a script to see what the clues it does give us are worth. You can start with your own browser.
+A browser says little about whether a visitor is a person, a bot or an AI agent. I wrote a script that scores 10 browser signals to see how much those clues are worth. You can start with your own browser.
 
 ## Try it in your browser
 
@@ -227,7 +227,7 @@ If at least one check ran, a score of zero means those checks found no bot signa
 
 The script checks 10 signals and reports each result separately. Overlapping checks count the same observation once. The script runs once per page load, even if you add it to the page twice.
 
-Both installation methods use the same code. Where you install it determines when it runs during page load.
+Where you install the script determines when it runs during page load.
 
 ### Add the script to your site code
 
@@ -473,8 +473,6 @@ Each check returns `true` when it detects the signal, `false` when it finds no s
 | Playwright or Selenium | 5 | `likely_automated` | `webdriver` when the automation flag is set |
 | Headless browser, SwiftShader and a browser window matching the screen size | 12 | `likely_automated` | `headless_ua`, `software_gpu`, `window_equals_screen` |
 
-The actual score depends on the signals the script detects in the browser.
-
 ## Google Tag Manager variables
 
 Create the following Data Layer Variables in GTM. Set **Data Layer Version** to **2** for each variable.
@@ -562,9 +560,7 @@ Review the verdicts alongside these fields and metrics.
 
 WebDriver is a standardized browser automation signal. Browsers round the reported RTT to the nearest 25 milliseconds, so the script gives it one point. Browser privacy settings can prevent the WebGL check from running.
 
-I haven’t tested the scoring weights or thresholds on production traffic yet. Before deployment, check what privacy requirements apply to reading browser data and measure whether the script slows down your pages. Assess whether you need consent even for a script that uses no cookies.
-
-You can use the results in Google Tag Manager and revisit the thresholds once you’ve collected some data.
+I haven’t tested the scoring weights or thresholds on production traffic yet. Before you deploy, check which privacy rules apply to reading browser data, including whether you need consent for a script that uses no cookies. Also measure whether the script slows your pages.
 
 ## Why did the script miss an agent-controlled browser?
 
@@ -572,15 +568,13 @@ I tested the script in Ego Lite with an AI agent controlling the browser.
 
 With the script installed in the page code, the agent’s browser scored zero and returned `no_signals` on all three visits. The browser reported no automated control, the user agent string contained no `HeadlessChrome` identifier, and the browser rendered graphics on a GPU.
 
-The checks look at the browser environment. In these tests, that environment gave the script no evidence of automation. Signals based on how someone interacts with the page would need separate checks.
-
-I haven’t found an interaction signal I’d trust on its own. The browser environment looked ordinary in this test, so I looked at what a click might tell us.
+The script only looks at the browser environment, and in these tests that environment looked ordinary. Catching this agent would take signals from how it interacts with the page. I haven’t found one I’d trust on its own, but I looked at what a click might tell us.
 
 - `isTrusted` can help distinguish a browser-generated click from an `element.click()` call made by page JavaScript.
 - `pointerType` tells you whether a pointer event came from a mouse, touch input or a pen.
 - Pointer movement tells you whether the cursor moved before the click.
 
-Each has a limitation, which is why I left them out.
+Each has a limitation, so I left them out.
 
 - Keyboard users can activate an element without moving a pointer. A check that expects mouse movement could flag keyboard and screen reader users as bots.
 - A click routed through the browser’s developer interface can still have `isTrusted` set to `true`, and pointer movement can be simulated.
