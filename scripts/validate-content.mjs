@@ -141,6 +141,11 @@ function checkTaxonomy(source, file, errors) {
 
 const errors = [];
 
+const { interactiveTools } = await import("../src/data/interactive-tools.js");
+for (const tool of interactiveTools) {
+  if (!tool.art) errors.push(`src/data/interactive-tools.js: tool '${tool.slug}' is missing 'art' (vignette name from ToolArt).`);
+}
+
 for (const type of types) {
   const entries = new Map(); // route -> { file, lang, data }
   for (const [lang, dir] of Object.entries(type.dirs)) {
@@ -162,6 +167,11 @@ for (const type of types) {
             errors.push(`${rel}: ${issue.path.join(".") || "(root)"} — ${issue.message}`);
           }
         }
+      }
+      // Tool and template listings draw tiles only when every entry has a vignette;
+      // one missing 'art' drops the whole list to rows or image cards. Drafts are exempt.
+      if (type.name === "tool:templates" && !data.draft && !data.art) {
+        errors.push(`${rel}: missing 'art' (vignette name from ToolArt); every template needs one even with a hero image.`);
       }
       // BlogImage only emits <Picture> (webp + widths + intrinsic size) when the
       // frontmatter image has a src/assets twin; without it the fallback <img>

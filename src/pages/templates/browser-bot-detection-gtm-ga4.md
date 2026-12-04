@@ -10,6 +10,7 @@ category: templates
 primaryCategory: analytics
 order: 5
 icon: "🤖"
+art: botscore
 summary: "Score browser signals and send the result to dataLayer. Install the script on your site or through Google Tag Manager and use the results in GA4."
 tags: ["bot traffic", "GA4", "GTM", "dataLayer"]
 alternate:

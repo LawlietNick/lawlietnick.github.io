@@ -35,7 +35,7 @@ const Heading = compact ? "h3" : "h2";
   </div>
 ) : withImages ? (
   <div class="tk-gallery">
-    <a class="tk-featured" href={featured.href}>
+    <a class="tk-featured featured-card" href={featured.href}>
       <div class="tk-media">
         <BlogImage src={featured.image} alt={featured.imageAlt ?? ""} width="960" height="600" widths={[480, 720, 960]} sizes="(min-width: 46rem) 55vw, 100vw" loading="eager" />
       </div>
@@ -46,7 +46,7 @@ const Heading = compact ? "h3" : "h2";
       </div>
     </a>
     {rest.length === 1 && (
-      <a class="tk-featured tk-featured--flip" href={rest[0].href}>
+      <a class="tk-featured tk-featured--flip featured-card" href={rest[0].href}>
         <div class="tk-media">
           <BlogImage src={rest[0].image} alt={rest[0].imageAlt ?? ""} width="960" height="600" widths={[480, 720, 960]} sizes="(min-width: 46rem) 55vw, 100vw" loading="lazy" />
         </div>
@@ -60,7 +60,7 @@ const Heading = compact ? "h3" : "h2";
     {rest.length > 1 && (
       <div class="tk-grid">
         {rest.map((entry) => (
-          <a class="tk-card" href={entry.href}>
+          <a class="tk-card featured-card" href={entry.href}>
             <div class="tk-media tk-media--card">
               <BlogImage src={entry.image} alt={entry.imageAlt ?? ""} width="640" height="400" widths={[320, 480, 640]} sizes="(min-width: 46rem) 25rem, 100vw" loading="lazy" />
             </div>
@@ -119,11 +119,8 @@ const Heading = compact ? "h3" : "h2";
 
   .tk-media { overflow: hidden; min-height: 15rem; }
   .tk-media--card { min-height: 0; aspect-ratio: 16 / 10; }
-  .tk-media :global(img) {
-    display: block; width: 100%; height: 100%; object-fit: cover;
-    transition: scale 600ms var(--ease-out);
-  }
-  a:is(:hover, :focus-visible) .tk-media :global(img) { scale: 1.035; }
+  .tk-media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tk-featured:is(:hover, :focus-visible) h2, .tk-card:is(:hover, :focus-visible) h3 { color: var(--accent); }
 
   .tk-featured__body { display: flex; flex-direction: column; gap: 0.8rem; padding: 2rem; }
   .tk-featured__body h2 { margin: 0; font-size: clamp(1.5rem, 3.2cqi, 2.1rem); }

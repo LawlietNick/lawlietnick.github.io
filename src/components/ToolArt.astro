@@ -84,6 +84,19 @@ const { name } = Astro.props;
     </div>
   )}
 
+  {name === "botscore" && (
+    <div class="bs">
+      <div class="bs__sheet">
+        <div class="bs__row"><span class="bs__dot"></span><span class="bar bs__w1"></span><span class="bs__switch is-on"></span></div>
+        <div class="bs__row bs__row--hit"><span class="bs__dot"></span><span class="bar bar--accent bs__key"></span><span class="bs__switch"></span></div>
+        <div class="bs__row bs__row--hit"><span class="bs__dot"></span><span class="bar bar--accent bs__w3"></span><span class="bs__switch"></span></div>
+        <div class="bs__row"><span class="bs__dot"></span><span class="bar bs__w4"></span><span class="bs__switch is-on"></span></div>
+        <div class="bs__meter"><span class="bs__fill"></span></div>
+      </div>
+      <span class="bs__pill">0.82</span>
+    </div>
+  )}
+
   {name === "formevent" && (
     <div class="fe">
       <div class="fe__form">
@@ -165,7 +178,7 @@ const { name } = Astro.props;
     border-radius: 99px;
     background: var(--soft-strong);
   }
-  .art :is(.an__note, .q__pips, .c__box, .dl__sheet, .ex__row, .fm__input) {
+  .art :is(.an__note, .q__pips, .c__box, .dl__sheet, .bs__sheet, .ex__row, .fm__input) {
     background: var(--paper);
     border: 1px solid var(--line);
   }
@@ -241,6 +254,29 @@ const { name } = Astro.props;
     background: var(--accent); color: var(--bg); font: 600 0.9em/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace; white-space: nowrap;
   }
   :global(.tk-tile:is(:hover, :focus-visible)) .dl__key { width: 75%; }
+
+  /* ---------- botscore (browser bot detection): signal rows, two flagged, and a score meter ---------- */
+  .bs { position: relative; padding-bottom: 1.2em; }
+  .bs__sheet { width: 17em; padding: 1.4em 1.3em 2.4em; border-radius: 0.9em; display: flex; flex-direction: column; gap: 1em; }
+  .bs__row { display: flex; align-items: center; gap: 0.8em; }
+  .bs__row .bar { flex: none; height: 0.6em; }
+  .bs__w1 { width: 6em; }
+  .bs__key { width: 5em; transition: width var(--duration-base) var(--ease-snap); }
+  .bs__w3 { width: 7.5em; }
+  .bs__w4 { width: 4.5em; }
+  .bs__dot { flex: none; width: 1em; height: 1em; border-radius: 50%; background: var(--line) !important; }
+  .bs__row--hit .bs__dot { background: var(--accent) !important; }
+  .bs__switch { flex: none; margin-left: auto; width: 2.2em; height: 1.25em; border-radius: 99px; background: var(--line); position: relative; }
+  .bs__switch.is-on { background: var(--soft-strong); }
+  .bs__switch::after { content: ""; position: absolute; top: 0.17em; left: 0.17em; width: 0.9em; height: 0.9em; border-radius: 50%; background: var(--paper); }
+  .bs__switch.is-on::after { left: auto; right: 0.17em; }
+  .bs__meter { height: 0.55em; border-radius: 99px; background: var(--line); margin-top: 0.3em; overflow: hidden; }
+  .bs__fill { display: block; width: 82%; height: 100%; border-radius: 99px; background: var(--accent); }
+  .bs__pill {
+    position: absolute; left: 50%; bottom: 0; translate: -50% 0; padding: 0.4em 1em; border-radius: 99px;
+    background: var(--accent); color: var(--bg); font: 600 1em/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace; white-space: nowrap;
+  }
+  :global(.tk-tile:is(:hover, :focus-visible)) .bs__key { width: 7em; }
 
   /* ---------- exclusions (referral exclusions): a list where one source is struck out ---------- */
   .ex { display: flex; flex-direction: column; gap: 0.7em; width: 14em; }
@@ -319,6 +355,7 @@ const { name } = Astro.props;
   @keyframes art-fill-8 { 0%, 8% { opacity: 0; } 16%, 78% { opacity: 1; } 86%, 100% { opacity: 0; } }
   @keyframes art-fill-9 { 0%, 18% { opacity: 0; } 26%, 68% { opacity: 1; } 76%, 100% { opacity: 0; } }
   @keyframes art-grow-key { to { width: 75%; } }
+  @keyframes art-grow-bs { to { width: 7em; } }
   @keyframes art-grow-chip { to { width: 4.6em; } }
   @keyframes art-grow-arrow { to { width: 3.4em; } }
   @keyframes art-grow-cc { to { width: 6em; } }
@@ -328,6 +365,7 @@ const { name } = Astro.props;
   :global(.tk-bento--compact) .ex__row--off { animation: art-nudge 2.8s ease-in-out infinite alternate; }
   :global(.tk-bento--compact) .cs__btn--main { animation: art-pulse 2.2s ease-in-out infinite alternate; }
   :global(.tk-bento--compact) .dl__key { animation: art-grow-key 2.8s ease-in-out infinite alternate; }
+  :global(.tk-bento--compact) .bs__key { animation: art-grow-bs 2.8s ease-in-out infinite alternate; }
   :global(.tk-bento--compact) .fm__chip--b { animation: art-grow-chip 2.6s ease-in-out infinite alternate; }
   :global(.tk-bento--compact) .cc__result { animation: art-grow-cc 2.6s ease-in-out infinite alternate; }
   :global(.tk-bento--compact) .fe__arrow { animation: art-grow-arrow 2.2s ease-in-out infinite alternate; }

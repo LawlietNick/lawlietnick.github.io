@@ -10,6 +10,7 @@ category: templates
 primaryCategory: analytics
 order: 5
 icon: "🤖"
+art: botscore
 summary: "Bottitunnistusskripti pisteyttää selaimen bottisignaalit ja vie tuloksen dataLayeriin. Ohje kattaa asennuksen sivuston koodiin tai GTM:ään sekä GTM-muuttujat ja GA4-määritykset."
 tags: ["bottiliikenne", "GA4", "GTM", "dataLayer"]
 alternate:
