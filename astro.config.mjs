@@ -8,6 +8,8 @@ import { allInteractiveTools } from "./src/data/interactive-tools.js";
 import { toolkit } from "./src/data/toolkit.js";
 import { satteri } from "@astrojs/markdown-satteri";
 import markdownCharts from "./src/utils/markdown-charts.js";
+import markdownCallouts from "./src/utils/markdown-callouts.js";
+import markdownSteps from "./src/utils/markdown-steps.js";
 
 // Astro hashes the scripts it bundles, but not `is:inline` scripts or raw <script>
 // blocks inside markdown. Hash those from source so the CSP <meta> allows them;
@@ -27,7 +29,7 @@ for (const file of (await readdir(srcDir, { recursive: true })).filter((f) => /\
 export default defineConfig({
   site: siteConfig.url,
   markdown: {
-    processor: satteri({ mdastPlugins: [markdownCharts] }),
+    processor: satteri({ mdastPlugins: [markdownCharts, markdownCallouts, markdownSteps] }),
     shikiConfig: {
       // Keep the existing code palette; make explanatory comments readable.
       theme: {

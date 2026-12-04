@@ -397,6 +397,71 @@ main:focus {
   margin-inline: 0;
 }
 
+/* callout: a labelled note inside a guide (`> **Suositukseni.** …`, see markdown-callouts.js).
+   One neutral tinted block; the bold lead-in names the kind. Only "required" is tinted
+   with the accent, because that is the one a reader must not skip. */
+.prose .callout {
+  margin-block: 1.5rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--ink) 6%, var(--bg));
+}
+
+.prose .callout--required {
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+}
+
+.prose .callout > :first-child { margin-top: 0; }
+.prose .callout > :last-child { margin-bottom: 0; }
+
+.prose .callout__label { font-weight: var(--font-weight-strong); }
+.prose .callout__label::after { content: "."; }
+
+/* "Tarkista." closes a step: no tint, a rule above it, and a list of what must be true
+   before moving on. */
+.prose .callout--check {
+  padding: 0.9rem 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 28%, var(--bg));
+  border-radius: 0;
+  background: none;
+}
+.prose .callout--check ul { margin-block: 0.4rem 0; padding-inline-start: 1.25rem; }
+
+/* step heading (`## Vaihe 2 / 6. …`, see markdown-steps.js): the number sits on its own
+   line in the body face, muted, so the title leads. */
+.prose .step-heading { margin-top: 3.25rem; }
+.prose .step-heading__num {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: var(--font-size-ui-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* project structure, drawn with nested lists: project → BigQuery → datasets */
+.prose .structure-tree {
+  margin-block: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--ink) 6%, var(--bg));
+}
+.prose .structure-tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.prose .structure-tree ul ul {
+  margin-block: 0.3rem 0.1rem;
+  margin-inline-start: 0.6rem;
+  padding-inline-start: 1.1rem;
+  border-inline-start: 1px solid color-mix(in srgb, var(--ink) 28%, var(--bg));
+}
+.prose .structure-tree li { margin-block: 0.3rem; }
+.prose .structure-tree li > span { color: var(--muted); }
+.prose .structure-tree code { font-weight: var(--font-weight-strong); }
+
 /* label → value example (e.g. a CMS field preview): quiet info box, not a form */
 .prose .classification-example {
   display: grid;
