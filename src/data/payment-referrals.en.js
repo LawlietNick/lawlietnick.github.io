@@ -3,8 +3,10 @@ export const en = {
   groups: {
     banks: "Banks and identification",
     payments: "Payment services",
+    shopify: "Shopify",
     cards: "Card authentication (3D Secure)",
     international: "International services",
+    other: "Other services",
   },
   matchLabels: {
     regex: "regex (matches RegEx)",

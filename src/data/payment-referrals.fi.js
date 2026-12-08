@@ -4,8 +4,10 @@ export const fi = {
   groups: {
     banks: "Pankit ja tunnistautuminen",
     payments: "Maksupalvelut",
+    shopify: "Shopify",
     cards: "Korttitunnistus (3D Secure)",
     international: "Kansainväliset palvelut",
+    other: "Muut palvelut",
   },
   matchLabels: {
     regex: "regex (matches RegEx)",

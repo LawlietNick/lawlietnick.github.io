@@ -13,7 +13,7 @@ export const matchTypes = {
 };
 
 // Order here is the order of the sections in the list; their names are in the language files
-export const groups = ["banks", "payments", "cards", "international"];
+export const groups = ["banks", "payments", "shopify", "cards", "international", "other"];
 
 export const services = {
   shopify: "Shopify",
@@ -51,16 +51,15 @@ export const rows = [
   regex("(?:(public|products|pay)\\.)?mobilepay\\.(dk|fi)", ["public.mobilepay.dk", "pay.mobilepay.fi"], "payments", "mobilepay"),
   regex("(api|pay)\\.vipps\\.no", ["api.vipps.no", "pay.vipps.no"], "payments", "mobilepay"),
   regex("(?:(pay|api)\\.)?checkout\\.fi", ["pay.checkout.fi"], "payments", "checkout"),
-  regex("(services|pay|payment).paytrail.com", ["services.paytrail.com"], "payments", "paytrail"),
+  regex("(services|pay|payment)\\.paytrail\\.com", ["services.paytrail.com", "pay.paytrail.com", "payment.paytrail.com"], "payments", "paytrail"),
   regex("(?:(pay|checkout|cards\\-eu|checkout\\-eu|checkout\\-client)\\.)?klarna\\.com", ["cards-eu.klarna.com"], "payments", "klarna"),
   regex("(?:(epayment|ident)\\.)?nets\\.eu", ["epayment.nets.eu", "ident.nets.eu"], "payments", "nets"),
   regex("(live|acs\\-live\\-eu|checkoutshopper\\-live)\\.adyen\\.com", ["live.adyen.com", "checkoutshopper-live.adyen.com"], "payments", "adyen"),
   contains("klarnapayments.com", "payments", "klarna"),
-  contains("hooks.stripe.com", "payments", "stripe"),
+  regex("(hooks|checkout)\\.stripe\\.com", ["hooks.stripe.com", "checkout.stripe.com"], "payments", "stripe"),
   contains("eu.adyen.link", "payments", "adyen"),
   contains("paypal.com", "payments", "paypal"),
-  contains("checkout.shopify.com", "payments", "shopify"),
-  contains("myshopify.com", "payments", "shopify"),
+  contains("checkout.dibspayment.eu", "payments", "nets"),
   contains("maksuturva.fi", "payments"),
   contains("vismapay.com", "payments"),
   contains("paymenthighway.io", "payments"),
@@ -73,6 +72,11 @@ export const rows = [
   contains("edenred.fi", "payments"),
   contains("secure.jousto.com", "payments"),
   contains("checkout.walleypay.com", "payments"),
+
+  // Shopify
+  contains("myshopify.com", "shopify", "shopify"),
+  regex("(checkout|pay)\\.shopify\\.com", ["checkout.shopify.com", "pay.shopify.com"], "shopify", "shopify"),
+  regex("shop\\.(app|com)", ["shop.app", "shop.com"], "shopify", "shopify"),
 
   // Card authentication (3D Secure) processors, whole domain unless the host is a single one
   regex("(?:(acs1|acs2|dmp2)\\.)?luottokunta\\.fi", ["acs1.luottokunta.fi"], "cards"),
@@ -103,6 +107,9 @@ export const rows = [
   contains("secure.helpscout.net", "international"),
   contains("acs.luminorgroup.com", "international"),
   contains("edb.com", "international"),
+
+  // Other services
+  contains("epo.easifyapps.io", "other"),
 ];
 
 // GA4 reads regex with RE2: no lookaround, no backreferences, \p only as \p{...}
