@@ -440,8 +440,6 @@ main > .page-section:first-child {
 .label:not(g) {
   font-size: var(--font-size-ui-xs);
   font-weight: 500;
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
   color: var(--accent);
 }
 
@@ -474,8 +472,6 @@ main > .page-section:first-child {
   font-size: var(--font-size-ui-xs);
   font-weight: 800;
   line-height: 1.1;
-  letter-spacing: 0.075em;
-  text-transform: uppercase;
   box-shadow: var(--shadow-pop);
 }
 
@@ -546,8 +542,6 @@ main > .page-section:first-child {
 
 .stats span {
   font-size: var(--font-size-ui-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--muted);
 }
 
@@ -644,12 +638,10 @@ main > .page-section:first-child {
     border: 2px solid var(--ink);
     border-radius: var(--radius-xs);
     background: var(--bg);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-family: var(--font-body);
     font-size: var(--font-size-ui-xs);
     font-weight: var(--font-weight-bold);
-    letter-spacing: 0.06em;
     line-height: 1;
-    text-transform: uppercase;
     transform: translateY(-50%);
   }
 
@@ -816,8 +808,6 @@ main > .page-section:first-child {
   background: var(--color-surface);
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-bold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
 }
 
 .combobox__option {
@@ -1189,7 +1179,7 @@ main > .page-section:first-child {
   display: none;
 }
 
-/* Panel heading: small uppercase title with a rule beneath and room for a chip or count on the right. */
+/* Panel heading: small sentence-case title with a rule beneath and room for a chip or count on the right. */
 .panel-heading {
   display: flex;
   flex-wrap: wrap;
@@ -1205,8 +1195,6 @@ main > .page-section:first-child {
   color: var(--ink);
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-bold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
 }
 
 /* Link-styled button for an action that is not navigation. Use .text-link for real links. */

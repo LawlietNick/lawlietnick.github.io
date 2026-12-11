@@ -12,13 +12,13 @@ const fiTemplates = import.meta.glob("../pages/fi/toteutusmallit/*.md", { eager:
 const c = fi
   ? {
       title: "Uusimmat työkalut ja toteutusmallit",
-      toolsHref: "/fi/tyokalut/", toolsLabel: "Kaikki työkalut",
-      templatesHref: "/fi/toteutusmallit/", templatesLabel: "Kaikki toteutusmallit",
+      toolsHref: "/fi/tyokalut/", toolsLabel: "Selaa kaikkia työkaluja",
+      templatesHref: "/fi/toteutusmallit/", templatesLabel: "Selaa kaikkia toteutusmalleja",
     }
   : {
       title: "Latest tools and templates",
-      toolsHref: "/tools/", toolsLabel: "All tools",
-      templatesHref: "/templates/", templatesLabel: "All templates",
+      toolsHref: "/tools/", toolsLabel: "Browse all tools",
+      templatesHref: "/templates/", templatesLabel: "Browse all templates",
     };
 
 const templateBase = fi ? "/fi/toteutusmallit" : "/templates";
@@ -58,8 +58,8 @@ const items = selectNewest([...templates, ...tools], {
       <h2>{c.title}</h2>
       <span class="latest-toolkit__rule" aria-hidden="true"></span>
       <span class="latest-toolkit__links">
-        <a href={c.toolsHref}>{c.toolsLabel}<span aria-hidden="true"> →</span></a>
-        <a href={c.templatesHref}>{c.templatesLabel}<span aria-hidden="true"> →</span></a>
+        <a href={c.toolsHref}>{c.toolsLabel}</a>
+        <a href={c.templatesHref}>{c.templatesLabel}</a>
       </span>
     </header>
     <ToolkitList compact items={items.map((e) => ({ ...e, icon: e.icon ?? "✦" }))} />

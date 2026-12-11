@@ -13,7 +13,7 @@ const { fm, fi = false, aboutHref } = Astro.props;
         {fm.updatedDate && <>{fi ? "Julkaistu " : "Published "}</>}
         <time datetime={new Date(fm.date).toISOString().slice(0, 10)}>{new Date(fm.date).toLocaleDateString(fi ? "fi-FI" : "en-US", { dateStyle: "long" })}</time>
         {fm.updatedDate && <>
-          <span aria-hidden="true"> · </span>{fi ? "Päivitetty " : "Updated "}
+          {fi ? ", päivitetty " : ", updated "}
           <time datetime={new Date(fm.updatedDate).toISOString().slice(0, 10)}>{new Date(fm.updatedDate).toLocaleDateString(fi ? "fi-FI" : "en-US", { dateStyle: "long" })}</time>
         </>}
       </p>

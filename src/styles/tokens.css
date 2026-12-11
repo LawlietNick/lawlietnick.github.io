@@ -46,8 +46,8 @@
   --font-size-ui-sm: 0.875rem;
   --font-size-ui-xs: 0.8rem; /* floor for small labels: 12.8px */
   --line-height-ui: 1.5;
-  --tracking-label: 0.08em;
-  --tracking-eyebrow: 0.2em;
+  --tracking-label: normal;
+  --tracking-eyebrow: normal;
 
   /* Layout and spacing */
   --container-width: 68rem;

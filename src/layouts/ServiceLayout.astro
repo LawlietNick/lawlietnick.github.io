@@ -18,9 +18,8 @@ const t = fi
   ? {
       home: "Etusivu", homeHref: "/fi/", services: "Palvelut", servicesHref: "/fi/palvelut/",
       reassure: "Sinun ei tarvitse tietää syytä etukäteen. Kerro, mikä ei tunnu toimivan oikein, niin ehdotan ensimmäisessä vastauksessani järkevää aloituskohtaa.",
-      faqEyebrow: "Ennen kuin kysyt", faqTitle: "Yleisiä kysymyksiä",
-      nextEyebrow: "Kun otat yhteyttä", nextTitle: "Mitä tapahtuu seuraavaksi",
-      contactEyebrow: "Työskennellään yhdessä",
+      faqTitle: "Yleisiä kysymyksiä",
+      nextTitle: "Mitä tapahtuu seuraavaksi",
       contactCopy: "Kerro lyhyesti, mitä haluat parantaa, niin vastaan ehdotuksella etenemisestä.",
       contactBtn: "Ota yhteyttä", ctaDefault: "Aloita projekti",
       formatFixed: "Rajattu projekti", formatMonthly: "Jatkuva tuki", subject: "yhteydenotto",
@@ -28,9 +27,8 @@ const t = fi
   : {
       home: "Home", homeHref: "/", services: "Services", servicesHref: "/services/",
       reassure: "You do not need to diagnose the cause first. Describe what feels off and the first reply suggests a sensible starting point.",
-      faqEyebrow: "Before you ask", faqTitle: "Common questions",
-      nextEyebrow: "After you get in touch", nextTitle: "What happens next",
-      contactEyebrow: "Work with me",
+      faqTitle: "Common questions",
+      nextTitle: "What happens next",
       contactCopy: "Send the site or tool and a short note on what you are trying to improve. You do not need to work out the technical cause first.",
       contactBtn: "Get in touch", ctaDefault: "Start a project",
       formatFixed: "Fixed project", formatMonthly: "Monthly support", subject: "enquiry",
@@ -88,7 +86,7 @@ const schemaService = {
 
   {
     faq.length > 0 && (
-      <SplitSection id="faq" eyebrow={t.faqEyebrow} title={t.faqTitle}>
+      <SplitSection id="faq" title={t.faqTitle}>
         <div class="faq">
           {faq.map((item) => (
             <details class="faq__item">
@@ -103,13 +101,13 @@ const schemaService = {
 
   {
     nextSteps.length > 0 && (
-      <SplitSection id="next" eyebrow={t.nextEyebrow} title={t.nextTitle}>
+      <SplitSection id="next" title={t.nextTitle}>
         <PatternList items={nextSteps} variant="numbered" />
       </SplitSection>
     )
   }
 
-  <SplitSection variant="contact" eyebrow={t.contactEyebrow} title={ctaLabel}>
+  <SplitSection variant="contact" title={ctaLabel}>
     <p>{t.contactCopy}</p>
     <ButtonLink href={ctaHref} label={t.contactBtn} {...cta("footer")} />
   </SplitSection>
@@ -145,8 +143,6 @@ const schemaService = {
   .service-body :global(h3) {
     font-family: var(--font-body);
     font-weight: var(--font-weight-strong);
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
     font-size: 0.95rem;
     color: var(--accent);
     margin-block: 1.75rem 0.75rem;
