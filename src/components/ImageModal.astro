@@ -102,7 +102,7 @@ const t = fi ? {
   }
   .image-modal button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
   .image-modal button:focus-visible, .image-modal a:focus-visible, .image-modal__viewport:focus-visible { outline: var(--focus-ring); outline-offset: -3px; }
-  .image-modal button:disabled { opacity: 0.45; cursor: default; }
+  .image-modal button:disabled { border-color: color-mix(in srgb, var(--muted) 35%, transparent); background: color-mix(in srgb, var(--muted) 12%, var(--color-surface)); color: var(--muted); cursor: not-allowed; }
   .image-modal svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
   .image-modal__viewport { position: relative; min-height: 0; overflow: hidden; touch-action: none; user-select: none; overscroll-behavior: contain; }
   .image-modal__viewport[data-zoomed] { cursor: grab; }

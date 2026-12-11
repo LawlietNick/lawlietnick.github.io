@@ -24,6 +24,25 @@
   --color-surface-raised: color-mix(in srgb, var(--color-bg) 98%, transparent);
   --color-accent-soft: color-mix(in srgb, var(--color-accent) 8%, transparent);
   --color-accent-panel: color-mix(in srgb, var(--color-accent) 5%, var(--color-bg));
+  --color-link-hover: light-dark(oklch(44% 0.22 286), oklch(64% 0.16 286));
+
+  /* Fixed dark surfaces: the same in both themes. */
+  --color-code-bg: #24292e;
+  --color-code-line: #444c56;
+  --color-code-ink: #e1e4e8;
+  --color-code-muted: #b1bac4;
+  --color-diagram-bg: #1c1921;
+  --color-diagram-line: #3b3544;
+  --color-diagram-ink: #f7f4fa;
+  --color-quote-bg: #16161a;
+  --color-on-dark: oklch(99% 0.004 286);
+  --color-image-scrim: rgb(10 8 26 / 0.6);
+  --color-image-scrim-soft: rgb(10 8 26 / 0.5);
+  --color-image-credit: rgb(255 255 255 / 0.9);
+  --color-cta-highlight: rgb(255 255 255 / 0.55);
+  --color-cta-highlight-soft: rgb(255 255 255 / 0.4);
+  --color-cta-bevel: rgb(0 0 0 / 0.15);
+  --color-cta-press: rgb(0 0 0 / 0.25);
 
   --ink: var(--color-ink);
   --bg: var(--color-bg);
@@ -46,11 +65,11 @@
   --font-size-ui-sm: 0.875rem;
   --font-size-ui-xs: 0.8rem; /* floor for small labels: 12.8px */
   --line-height-ui: 1.5;
-  --tracking-label: 0.08em;
-  --tracking-eyebrow: 0.2em;
+  --tracking-label: normal;
+  --tracking-eyebrow: normal;
 
   /* Layout and spacing */
-  --container-width: 68rem;
+  --container-width: var(--container-wide);
   --container-wide: 100rem;
   --container-gutter: 2.5rem;
   --section-y: 4rem;

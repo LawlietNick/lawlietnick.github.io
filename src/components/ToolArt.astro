@@ -248,12 +248,12 @@ const { name } = Astro.props;
     content: ""; position: absolute; top: 0; right: 0; width: 1.6em; height: 1.6em;
     background: linear-gradient(225deg, var(--color-surface) 50%, var(--line) 50%);
   }
-  .dl__key { width: 45%; transition: width var(--duration-base) var(--ease-snap); }
+  .dl__key { width: 45%; transform-origin: left center; transition: scale var(--duration-base) var(--ease-snap); }
   .dl__pill {
     position: absolute; left: 50%; bottom: 0; translate: -50% 0; padding: 0.35em 0.9em; border-radius: 99px;
     background: var(--accent); color: var(--bg); font: 600 0.9em/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace; white-space: nowrap;
   }
-  :global(.tk-tile:is(:hover, :focus-visible)) .dl__key { width: 75%; }
+  :global(.tk-tile:is(:hover, :focus-visible)) .dl__key { scale: 1.667 1; }
 
   /* ---------- botscore (browser bot detection): signal rows, two flagged, and a score meter ---------- */
   .bs { position: relative; padding-bottom: 1.2em; }
@@ -261,7 +261,7 @@ const { name } = Astro.props;
   .bs__row { display: flex; align-items: center; gap: 0.8em; }
   .bs__row .bar { flex: none; height: 0.6em; }
   .bs__w1 { width: 6em; }
-  .bs__key { width: 5em; transition: width var(--duration-base) var(--ease-snap); }
+  .bs__key { width: 5em; transform-origin: left center; transition: scale var(--duration-base) var(--ease-snap); }
   .bs__w3 { width: 7.5em; }
   .bs__w4 { width: 4.5em; }
   .bs__dot { flex: none; width: 1em; height: 1em; border-radius: 50%; background: var(--line) !important; }
@@ -276,7 +276,7 @@ const { name } = Astro.props;
     position: absolute; left: 50%; bottom: 0; translate: -50% 0; padding: 0.4em 1em; border-radius: 99px;
     background: var(--accent); color: var(--bg); font: 600 1em/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace; white-space: nowrap;
   }
-  :global(.tk-tile:is(:hover, :focus-visible)) .bs__key { width: 7em; }
+  :global(.tk-tile:is(:hover, :focus-visible)) .bs__key { scale: 1.4 1; }
 
   /* ---------- exclusions (referral exclusions): a list where one source is struck out ---------- */
   .ex { display: flex; flex-direction: column; gap: 0.7em; width: 14em; }
@@ -297,13 +297,13 @@ const { name } = Astro.props;
   .fm { display: flex; flex-direction: column; gap: 0.8em; width: 14em; }
   .fm__input { display: flex; align-items: center; gap: 0.35em; height: 3.2em; padding: 0 0.9em; border-radius: 0.8em; border-color: var(--accent) !important; box-shadow: 0 0 0 0.25em var(--soft); }
   .fm__chip { width: 4.4em; }
-  .fm__chip--b { width: 3em; transition: width var(--duration-base) var(--ease-snap); }
+  .fm__chip--b { width: 3em; transform-origin: left center; transition: scale var(--duration-base) var(--ease-snap); }
   .fm__sep { color: var(--muted); font: 600 1em/1 ui-monospace, "SFMono-Regular", Menlo, monospace; align-self: flex-end; margin-bottom: 0.95em; }
   .fm__caret { width: 2px; height: 1.5em; margin-left: 0.2em; background: var(--accent); }
   .fm__opts { display: flex; gap: 0.5em; }
   .fm__opt { flex: 1; height: 1.6em; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); transition: background-color var(--duration-base) var(--ease-standard), border-color var(--duration-base) var(--ease-standard); }
   .fm__opt.is-on { background: var(--accent); border-color: var(--accent); }
-  :global(.tk-tile:is(:hover, :focus-visible)) .fm__chip--b { width: 4.6em; }
+  :global(.tk-tile:is(:hover, :focus-visible)) .fm__chip--b { scale: 1.533 1; }
 
   /* ---------- campaign (Meta CampaignCraft): three name parts join into one name ---------- */
   .cc { --cc-line: color-mix(in srgb, var(--accent) 70%, var(--bg)); position: relative; display: flex; align-items: center; width: 13.4em; height: 8em; }
@@ -313,9 +313,9 @@ const { name } = Astro.props;
   .cc__stub { width: 1.6em; height: 2px; background: var(--cc-line); }
   .cc__spine { position: absolute; left: 5.8em; top: 0.9em; width: 2px; height: 6.2em; background: var(--cc-line); }
   .cc__out { position: absolute; left: 5.8em; top: calc(50% - 1px); width: 1.6em; height: 2px; background: var(--cc-line); }
-  .cc__result { position: absolute; left: 7.4em; top: calc(50% - 1.1em); display: grid; place-items: center; width: 5em; height: 2.2em; border-radius: 99px; background: var(--accent); transition: width var(--duration-base) var(--ease-snap); }
+  .cc__result { position: absolute; left: 7.4em; top: calc(50% - 1.1em); display: grid; place-items: center; width: 5em; height: 2.2em; border-radius: 99px; background: var(--accent); transform-origin: left center; transition: scale var(--duration-base) var(--ease-snap); }
   .cc__bar { width: 55%; height: 0.22em; border-radius: 99px; background: var(--bg); }
-  :global(.tk-tile:is(:hover, :focus-visible)) .cc__result { width: 6em; }
+  :global(.tk-tile:is(:hover, :focus-visible)) .cc__result { scale: 1.2 1; }
   :global(.tk-tile:is(:hover, :focus-visible)) .fm__opt:nth-child(2) { border-color: var(--accent); }
 
   /* ---------- consent (Cookiebot guide): a banner with category switches and two buttons ---------- */
@@ -332,10 +332,10 @@ const { name } = Astro.props;
   .fe__form { width: 8em; padding: 1em; border-radius: 0.9em; display: flex; flex-direction: column; gap: 0.6em; background: var(--paper); border: 1px solid var(--line); }
   .fe__field { height: 1.5em; border-radius: 0.4em; border: 1px solid var(--line); }
   .fe__send { height: 1.5em; width: 55%; border-radius: 99px; background: var(--accent); }
-  .fe__arrow { position: relative; width: 2.6em; height: 2px; background: var(--accent); transition: width var(--duration-base) var(--ease-snap); }
+  .fe__arrow { position: relative; width: 2.6em; height: 2px; background: var(--accent); transition: translate var(--duration-base) var(--ease-snap); }
   .fe__arrow::after { content: ""; position: absolute; right: 0; top: 50%; width: 0.6em; height: 0.6em; border: solid var(--accent); border-width: 2px 2px 0 0; translate: 0 -50%; rotate: 45deg; }
   .fe__event { display: grid; place-items: center; width: 4.6em; height: 4.6em; border-radius: 50%; background: var(--soft); color: var(--accent); font: 600 1.3em/1 ui-monospace, "SFMono-Regular", Menlo, monospace; }
-  :global(.tk-tile:is(:hover, :focus-visible)) .fe__arrow { width: 3.2em; }
+  :global(.tk-tile:is(:hover, :focus-visible)) .fe__arrow { translate: 0.3em 0; }
 
   /* ---------- recipe (recipe page template): ingredient rows and a numbered step ---------- */
   .rc__card { width: 13em; padding: 1.2em; border-radius: 1em; display: flex; flex-direction: column; gap: 0.7em; background: var(--paper); border: 1px solid var(--line); }
@@ -354,11 +354,11 @@ const { name } = Astro.props;
   /* idle loop fills pips 8 and 9 (never 10) and empties them in reverse; hover fills all */
   @keyframes art-fill-8 { 0%, 8% { opacity: 0; } 16%, 78% { opacity: 1; } 86%, 100% { opacity: 0; } }
   @keyframes art-fill-9 { 0%, 18% { opacity: 0; } 26%, 68% { opacity: 1; } 76%, 100% { opacity: 0; } }
-  @keyframes art-grow-key { to { width: 75%; } }
-  @keyframes art-grow-bs { to { width: 7em; } }
-  @keyframes art-grow-chip { to { width: 4.6em; } }
-  @keyframes art-grow-arrow { to { width: 3.4em; } }
-  @keyframes art-grow-cc { to { width: 6em; } }
+  @keyframes art-grow-key { to { scale: 1.667 1; } }
+  @keyframes art-grow-bs { to { scale: 1.4 1; } }
+  @keyframes art-grow-chip { to { scale: 1.533 1; } }
+  @keyframes art-grow-arrow { to { translate: 0.4em 0; } }
+  @keyframes art-grow-cc { to { scale: 1.2 1; } }
 
   :global(.tk-bento--compact) .an__note { animation: art-float 3.2s ease-in-out infinite alternate; }
   :global(.tk-bento--compact) .c__drop { animation: art-sink 2.4s ease-in-out infinite alternate; }

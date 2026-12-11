@@ -103,8 +103,8 @@ Semantic aliases are `--ink`, `--bg`, `--muted`, `--line`, `--accent`, and `--po
 --font-weight-bold: 700;
 --font-size-body: 18px;
 --line-height-body: 1.65;
---tracking-label: 0.08em;
---tracking-eyebrow: 0.2em;
+--tracking-label: normal;
+--tracking-eyebrow: normal;
 ```
 
 - Roboto Flex is for body copy, navigation, controls, metadata, and labels.
@@ -112,13 +112,14 @@ Semantic aliases are `--ink`, `--bg`, `--muted`, `--line`, `--accent`, and `--po
 - Monospace is for code and technical samples only; technical credibility comes from the content.
 - Keep paragraphs near 65–75 characters wide.
 - Use a clear type hierarchy with meaningful scale and weight contrast.
-- Use uppercase only for short labels and eyebrows; body copy stays in sentence case for readability.
+- Labels, tags, badges, table heads and nav group titles are sentence case in the body face, a step smaller, untracked. Never tracked capitals, never mono for labels.
+- Link labels say what happens ("Browse all tools"); never glue an arrow to link text.
 - Use `text-wrap: pretty` for body content and `text-wrap: balance` for headings.
 
 ### Layout, shape, and motion
 
 ```css
---container-width: 68rem;
+--container-width: var(--container-wide); /* 100rem */
 --container-gutter: 2.5rem;
 --section-y: 4rem;
 --section-y-large: 5rem;
@@ -136,7 +137,7 @@ Semantic aliases are `--ink`, `--bg`, `--muted`, `--line`, `--accent`, and `--po
 ```
 
 - Prefer calm asymmetric layouts and varied spacing rhythm.
-- Keep the standard page container at `68rem`; article heroes may break out to `100rem` while retaining the viewport gutter.
+- One container width, `100rem` with the viewport gutter, so heroes, sections and footer share a left edge. Running text keeps its own measure (about 65ch) inside it.
 - Use borders and tonal surfaces for structure. Use shadows sparingly and purposefully.
 - Let most sections sit directly on the page; reserve cards for genuinely separate items, one level deep.
 - Animate transforms, opacity, and similar compositor-friendly properties rather than layout properties.
@@ -158,7 +159,7 @@ Use `ButtonLink.astro` rather than recreating CTA markup.
 
 ### Labels and metadata
 
-- `.eyebrow` and `.label`: compact uppercase violet labels with tracking.
+- `.eyebrow` and `.label`: compact sentence-case violet labels, used only when they carry a fact the heading lacks.
 - `.badge`: yellow pill label with a crisp border and small hard shadow. Use `Badge.astro` for repeated badges.
 - `.featured-label`: framed label overlapping the top edge of a featured article or selected resource card. Reuse the same theme-aware background, border and compact typography; the containing link stays positioned and allows the label to extend beyond its top edge.
 - `ServiceCard` `quiet`: low-key variant for pages where the card sits beside content cards (the home page tools and templates band). Hairline `--line` border, `--radius-lg`, `--font-display` sentence-case title, dotted shadow only on hover and focus. Hubs keep the default card.
@@ -181,7 +182,7 @@ Use `ButtonLink.astro` rather than recreating CTA markup.
 - `.field-row`: one labelled value with its controls and an inline error (`__top`, `__label`, `__key`, `__controls`, `__error`, `__warning`, `__remove`). The label side and the controls wrap onto separate lines on narrow screens.
 - `.popover` with `.popover-anchor`: panel opened by a button and placed under it, with `.popover__close`. The button carries `aria-expanded` and `aria-controls`; Escape closes the panel and returns focus to the button.
 - `.combobox` select-only variant: a read-only `.combobox__input` with a listbox of `.combobox__option` items that have a `.combobox__name` only. Use it instead of a native `<select>` when the list is long. The chosen value lives in `data-value`; arrow keys move `.is-active`, Enter or Space selects, Escape and Tab close.
-- `.panel-heading` with `.panel-heading__title`: small uppercase title with a rule beneath and room for a chip or count on the right. The title class also works alone for a small uppercase label.
+- `.panel-heading` with `.panel-heading__title`: small sentence-case title with a rule beneath and room for a chip or count on the right. The title class also works alone for a small label.
 - `.btn-link`: link-styled button for an action that is not navigation. Use `.text-link` for real links.
 - `.toast` with `.toast-anchor`: short status ("Copied") above the control that caused it. Give it `role="status"` and add `.is-visible` for a moment.
 - `.wide-band`: full-width wrapper for tool pages that need more room than the reading column. The Meta event builder uses it around `.workbench`.
@@ -189,7 +190,7 @@ Use `ButtonLink.astro` rather than recreating CTA markup.
 - `.about` and `.page-section`: responsive two-column content sections.
 - `.process-list`: numbered process presentation.
 - `.formats-list`: compact arrow-led options.
-- `.brand-mark`: the only highlighted-word treatment. It uses italic display type and a soft rotated accent band.
+- `.brand-mark`: the only highlighted-word treatment. It uses italic display type and a soft rotated accent band, once per page, in the hero.
 
 ## Components and architecture
 

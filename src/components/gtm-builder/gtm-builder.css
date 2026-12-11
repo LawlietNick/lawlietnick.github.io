@@ -246,8 +246,6 @@
   border-bottom: 1px solid var(--line);
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-bold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   vertical-align: bottom;
 }
 
@@ -273,8 +271,6 @@
   border-bottom: 1px solid var(--line);
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-bold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
 }
 
 .gtm-tags tbody:first-of-type .gtm-tags__group th {
@@ -414,8 +410,6 @@
   color: var(--muted);
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-bold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
 }
 
 .gtm-summary__intro {

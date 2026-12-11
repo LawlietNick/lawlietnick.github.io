@@ -231,8 +231,6 @@
   color: var(--muted);
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-bold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
 }
 
 .report-summary dl {

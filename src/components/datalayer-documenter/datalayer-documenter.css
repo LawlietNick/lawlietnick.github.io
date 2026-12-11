@@ -118,8 +118,6 @@
   color: var(--muted);
   font-size: 0.73rem;
   font-weight: var(--font-weight-bold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
 }
 
 .dl-selection label {
@@ -225,8 +223,6 @@
   color: var(--muted);
   font-size: 0.78rem;
   font-weight: var(--font-weight-bold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
 }
 
 .dl-document__header dd {
@@ -307,8 +303,6 @@
   color: var(--muted);
   font-size: 0.76rem;
   font-weight: var(--font-weight-bold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
 }
 
 .dl-empty {
@@ -416,8 +410,6 @@
 .dl-copy-block > strong {
   color: var(--muted);
   font-size: 0.76rem;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
 }
 
 .dl-copy-block .dl-editable textarea {
@@ -462,8 +454,6 @@
   background: var(--color-accent-panel);
   color: var(--muted);
   font-size: 0.7rem;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
 }
 
 .dl-parameters tr:last-child td {
@@ -611,9 +601,7 @@
 
   .dl-print-header span:nth-of-type(1) {
     font-weight: 600;
-    letter-spacing: 0.04em;
     text-align: center;
-    text-transform: uppercase;
   }
 
   .dl-print-header span:nth-of-type(2) {

@@ -28,6 +28,12 @@ Design tokens live in `src/styles/tokens.css`.
 
 Use `--color-warning` for warning states, with `--color-success` and `--color-danger`. Use `--pop` for the yellow comic accent. Text on `--pop` yellow is always `--color-neutral-950`, never `--ink`, which turns white in dark mode. Use `--accent` for links, emphasis and quiet active states. Pair accent color with a second signal (weight, underline, icon) whenever it marks state.
 
+## Layout
+
+- One container width (`--container-width`, 100rem with the viewport gutter): the header, heroes, sections and footer share one left edge.
+- Running text keeps its own measure inside it, about 65ch (`.page-section__copy`, split-section copy, card excerpts, `.prose`).
+- Section heads use the section scale, `clamp(1.8rem, 4.5cqi, 2.7rem)`.
+
 ## Global styles
 
 Global base styles live in `src/styles/global.css`.
@@ -54,9 +60,11 @@ Typography is part of the brand voice: practical body text with a slightly odd, 
 - Keep paragraphs readable. Aim for roughly 65 to 75 characters per line.
 - Use Fraunces for hierarchy and personality, not for long paragraphs, labels, badges or navigation.
 - Use Roboto Flex with `--font-weight-body`, `--font-weight-medium`, `--font-weight-strong` and `--font-weight-bold` instead of hard-coded weight values.
-- Use `.eyebrow` and `.label` for short uppercase labels with tracking. Body copy stays in sentence case.
+- Labels, tags, badges, table heads and nav group titles are Roboto Flex in sentence case, a step smaller than body, untracked. Never set a label in tracked capitals or in the mono face.
+- Use `.eyebrow` only when the line carries a fact the heading lacks (a format, a category). A line that only names what follows is cut.
+- Link labels say what happens ("Browse all tools"). Never glue an arrow to link text; a standalone arrow on a card or an icon button is fine.
 - Tool heroes never use an eyebrow. The breadcrumb already provides category context.
-- The `.brand-mark` pattern is the only highlighted-word treatment. It uses the display context around it, with italic styling and the soft rotated accent band.
+- The `.brand-mark` pattern is the only highlighted-word treatment. It uses the display context around it, with italic styling and the soft rotated accent band. It appears once per page, in the hero. It is a deliberate signature and a recorded exception to the Hallmark rule against an accented word in a heading.
 - In dark mode, keep muted text large enough and spacious enough to stay readable. Make dense sections fit by restructuring them, keeping body size and line-height.
 
 ## Reusable patterns
@@ -65,7 +73,7 @@ Shared patterns live in `src/styles/patterns.css`.
 
 - `.cta`: comic CTA with a solid offset shadow. Hover lifts it, turns it violet and runs a speed-line swipe; press squashes it into a sunken dark frame. The primary (pop yellow) adds a 1px border, a top highlight, a bottom bevel and a soft top shade when pressed. Secondary CTAs use a plain face with a muted outline. On the design-system page, `.is-hover`, `.is-active` and `.is-focus` freeze a state for comparison.
 - `.editorial-hero`: shared visual family for the homepage bento and blog post split hero. Reuse its outer frame, panel surfaces, spacing, radii and dark visual treatment while allowing page-specific composition. Posts without images use deterministic CSS artwork; posts with images use a dark lower scrim and restrained halftone overlay.
-- `.eyebrow`: small uppercase section label.
+- `.eyebrow`: small sentence-case label above a heading, only when it carries a fact.
 - `.about`: two-column split section used for intro/about-style content.
 - `.page-section`: two-column content section used for services and structured pages.
 - `.process-list`: numbered process list.
@@ -88,7 +96,7 @@ Shared patterns live in `src/styles/patterns.css`.
 - `.field-row`: one labelled value with its controls and an inline error (`__top`, `__label`, `__key`, `__controls`, `__error`, `__warning`, `__remove`). The label side and the controls wrap onto separate lines on narrow screens.
 - `.popover` with `.popover-anchor`: panel opened by a button and placed under it, with `.popover__close`. The button carries `aria-expanded` and `aria-controls`; Escape closes the panel and returns focus to the button.
 - `.combobox` select-only variant: a read-only `.combobox__input` with a listbox of `.combobox__option` items that have a `.combobox__name` only. Use it instead of a native `<select>` when the list is long. The chosen value lives in `data-value`; arrow keys move `.is-active`, Enter or Space selects, Escape and Tab close.
-- `.panel-heading` with `.panel-heading__title`: small uppercase title with a rule beneath and room for a chip or count on the right. The title class also works alone for a small uppercase label.
+- `.panel-heading` with `.panel-heading__title`: small sentence-case title with a rule beneath and room for a chip or count on the right. The title class also works alone for a small label.
 - `.btn-link`: link-styled button for an action that is not navigation. Use `.text-link` for real links.
 - `.toast` with `.toast-anchor`: short status ("Copied") above the control that caused it. Give it `role="status"` and add `.is-visible` for a moment.
 

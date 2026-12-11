@@ -148,8 +148,6 @@
   color: var(--muted);
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-medium);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
 }
 
 .vm__num { text-align: end; font-variant-numeric: tabular-nums; }
@@ -375,8 +373,6 @@
   color: var(--muted);
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-medium);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
 }
 .df__field { margin: 0; }
 .df__chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
