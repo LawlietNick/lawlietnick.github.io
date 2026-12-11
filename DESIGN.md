@@ -28,6 +28,12 @@ Design tokens live in `src/styles/tokens.css`.
 
 Use `--color-warning` for warning states, with `--color-success` and `--color-danger`. Use `--pop` for the yellow comic accent. Text on `--pop` yellow is always `--color-neutral-950`, never `--ink`, which turns white in dark mode. Use `--accent` for links, emphasis and quiet active states. Pair accent color with a second signal (weight, underline, icon) whenever it marks state.
 
+## Layout
+
+- One container width (`--container-width`, 100rem with the viewport gutter): the header, heroes, sections and footer share one left edge.
+- Running text keeps its own measure inside it, about 65ch (`.page-section__copy`, split-section copy, card excerpts, `.prose`).
+- Section heads use the section scale, `clamp(1.8rem, 4.5cqi, 2.7rem)`.
+
 ## Global styles
 
 Global base styles live in `src/styles/global.css`.

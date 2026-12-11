@@ -119,7 +119,7 @@ Semantic aliases are `--ink`, `--bg`, `--muted`, `--line`, `--accent`, and `--po
 ### Layout, shape, and motion
 
 ```css
---container-width: 68rem;
+--container-width: var(--container-wide); /* 100rem */
 --container-gutter: 2.5rem;
 --section-y: 4rem;
 --section-y-large: 5rem;
@@ -137,7 +137,7 @@ Semantic aliases are `--ink`, `--bg`, `--muted`, `--line`, `--accent`, and `--po
 ```
 
 - Prefer calm asymmetric layouts and varied spacing rhythm.
-- Keep the standard page container at `68rem`; article heroes may break out to `100rem` while retaining the viewport gutter.
+- One container width, `100rem` with the viewport gutter, so heroes, sections and footer share a left edge. Running text keeps its own measure (about 65ch) inside it.
 - Use borders and tonal surfaces for structure. Use shadows sparingly and purposefully.
 - Let most sections sit directly on the page; reserve cards for genuinely separate items, one level deep.
 - Animate transforms, opacity, and similar compositor-friendly properties rather than layout properties.

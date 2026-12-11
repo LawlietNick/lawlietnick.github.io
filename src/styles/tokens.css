@@ -69,7 +69,7 @@
   --tracking-eyebrow: normal;
 
   /* Layout and spacing */
-  --container-width: 68rem;
+  --container-width: var(--container-wide);
   --container-wide: 100rem;
   --container-gutter: 2.5rem;
   --section-y: 4rem;

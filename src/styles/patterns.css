@@ -411,6 +411,11 @@ main > .page-section:first-child {
   max-width: 65ch;
 }
 
+/* the container is wide: keep split-section copy at a reading measure */
+.about > :last-child > :is(p, ul, ol) {
+  max-inline-size: 65ch;
+}
+
 .page-section__copy > :first-child {
   margin-top: 0;
 }
