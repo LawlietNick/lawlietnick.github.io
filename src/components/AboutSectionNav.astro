@@ -2,9 +2,9 @@
 const { fi = false } = Astro.props;
 const label = fi ? "Tällä sivulla" : "On this page";
 const items = [
+  { id: "facts", label: fi ? "Lyhyesti" : "In short" },
   { id: "proof", label: fi ? "Esiintymiset" : "Appearances" },
   { id: "approach", label: fi ? "Työskentelytapa" : "How I work" },
-  { id: "background", label: fi ? "Kokemus" : "Background" },
   { id: "training", label: fi ? "Koulutukset" : "Training" },
   { id: "outside-work", label: fi ? "Vapaa-ajalla" : "Outside work" },
 ];
