@@ -674,7 +674,7 @@ a:is(:hover, :focus-visible) > .external-link-icon {
    `.content-link` applies it to a text label inside a larger link with an icon. */
 :is(.prose, .content-links) a:not(.image-modal-trigger),
 .content-link {
-  --link-hover-color: light-dark(oklch(44% 0.22 286), oklch(64% 0.16 286));
+  --link-hover-color: var(--color-link-hover);
   --link-hover-background: color-mix(in oklab, var(--accent) 11%, var(--bg));
   --link-underline-thickness: 0.075em;
   --link-shadow-offset: 0.075em;
@@ -864,9 +864,9 @@ a:is(:hover, :focus-visible) > .content-link {
   margin-block: 1.25rem;
   padding: clamp(1rem, 3vw, 2rem);
   overflow-x: auto;
-  color: #f7f4fa !important;
-  background: #1c1921 !important;
-  border: 1px solid #3b3544;
+  color: var(--color-diagram-ink) !important;
+  background: var(--color-diagram-bg) !important;
+  border: 1px solid var(--color-diagram-line);
   border-radius: var(--radius-md);
   corner-shape: squircle;
   white-space: normal;
@@ -947,7 +947,7 @@ a:is(:hover, :focus-visible) > .content-link {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   corner-shape: squircle;
-  background: #24292e;
+  background: var(--color-code-bg);
 }
 .prose .code-block > pre {
   margin: 0;
@@ -961,13 +961,13 @@ a:is(:hover, :focus-visible) > .content-link {
   gap: 1rem;
   min-height: 3.5rem;
   padding: 0.25rem 1.25rem;
-  border-bottom: 1px solid #444c56;
-  color: #e1e4e8;
-  background: #24292e;
+  border-bottom: 1px solid var(--color-code-line);
+  color: var(--color-code-ink);
+  background: var(--color-code-bg);
   font-family: var(--font-mono);
   font-size: var(--font-size-ui-xs);
 }
-.code-block__language { color: #b1bac4; }
+.code-block__language { color: var(--color-code-muted); }
 .copy {
   flex-shrink: 0;
   min-inline-size: 2.75rem;
@@ -1043,7 +1043,7 @@ a:is(:hover, :focus-visible) > .content-link {
   position: absolute;
   inset: auto 0 0;
   height: 3rem;
-  background: linear-gradient(transparent, #24292e);
+  background: linear-gradient(transparent, var(--color-code-bg));
   pointer-events: none;
 }
 

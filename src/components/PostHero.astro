@@ -215,8 +215,8 @@ const { fm, fi = false, aboutHref } = Astro.props;
     padding: 0.15rem 0.55rem;
     font-size: var(--font-size-ui-xs);
     line-height: 1.4;
-    color: rgba(255, 255, 255, 0.9);
-    background: rgba(10, 8, 26, 0.6);
+    color: var(--color-image-credit);
+    background: var(--color-image-scrim);
     border-radius: var(--radius-pill);
   }
 
@@ -233,7 +233,7 @@ const { fm, fi = false, aboutHref } = Astro.props;
   /* with a real image, drop the dot field so the photo reads clean */
   .article-hero__visual-panel--image::before {
     background-image: none;
-    background: linear-gradient(0deg, rgba(10, 8, 26, 0.5), transparent 45%);
+    background: linear-gradient(0deg, var(--color-image-scrim-soft), transparent 45%);
     mask-image: none;
   }
 

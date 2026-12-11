@@ -88,12 +88,14 @@ color: var(--muted);
   .toc__list::after {
     content: "";
     position: absolute;
-    top: var(--active-top, 0);
+    top: 0;
     left: -1px;
     width: 2px;
-    height: var(--active-height, 0);
+    height: 1px;
     background: var(--accent);
-    transition: top var(--duration-fast) var(--ease-standard), height var(--duration-fast) var(--ease-standard);
+    transform-origin: top;
+    transform: translateY(calc(var(--active-top, 0px))) scaleY(var(--active-height, 0));
+    transition: transform var(--duration-fast) var(--ease-standard);
     pointer-events: none;
   }
   .toc__list[hidden] { display: none; }
@@ -166,7 +168,7 @@ color: var(--muted);
       const first = activeLinks[0];
       const last = activeLinks.at(-1);
       list.style.setProperty("--active-top", first ? `${first.offsetTop}px` : "0px");
-      list.style.setProperty("--active-height", first && last ? `${last.offsetTop + last.offsetHeight - first.offsetTop}px` : "0px");
+      list.style.setProperty("--active-height", first && last ? `${last.offsetTop + last.offsetHeight - first.offsetTop}` : "0");
 
       // when the list scrolls on its own (long TOC, short viewport), keep the
       // active range in view — scroll only the list, never the page
