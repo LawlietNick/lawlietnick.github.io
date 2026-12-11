@@ -33,6 +33,7 @@ html {
      root cross-fade dips below full opacity mid-way, and a transparent html lets the
      browser's default canvas flash through — very visible in dark mode */
   background: var(--bg);
+  overflow-x: clip;
 }
 
 /* cross-fade between pages; browsers without cross-document view transitions
@@ -1153,6 +1154,15 @@ a:is(:hover, :focus-visible) > .content-link {
      (unlike anywhere) keeps a column from collapsing to a few letters */
   .prose table {
     font-size: 0.82rem;
+  }
+
+  /* a table whose shortest columns still don't fit scrolls inside its own
+     frame, so the page itself never scrolls sideways */
+  .prose table:not(.worker-configuration) {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
   }
 
   .prose :is(th, td) {
