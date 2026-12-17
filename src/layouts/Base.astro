@@ -2,6 +2,7 @@
 import { allInteractiveTools } from "../data/interactive-tools.js";
 import { classifyPage } from "../utils/page-classification.js";
 import { isoDate } from "../utils/schema.ts";
+import { ogImageSize } from "../utils/og-image-size.js";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import PostHero from "../components/PostHero.astro";
@@ -151,6 +152,7 @@ const toolImage = socialTool ? `/images/og/${toolLanguage}-${toolSlug}.jpeg` : u
 const ogImage = Astro.site
   ? new URL(fm?.image ?? Astro.props.ogImage ?? toolImage ?? (fi ? "/images/og/og-default-fi.jpeg" : "/images/og/og-default.jpeg"), Astro.site).href
   : undefined;
+const ogSize = ogImage ? ogImageSize(new URL(ogImage).pathname) : undefined;
 const ogUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 
@@ -190,8 +192,8 @@ const ogUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefi
     <meta property="og:site_name" content={siteName} />
     {ogUrl && <meta property="og:url" content={ogUrl} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
-    {ogImage && <meta property="og:image:width" content="1200" />}
-    {ogImage && <meta property="og:image:height" content="630" />}
+    {ogSize && <meta property="og:image:width" content={String(ogSize.width)} />}
+    {ogSize && <meta property="og:image:height" content={String(ogSize.height)} />}
     {fm?.date && <meta property="article:published_time" content={isoDate(fm.date)} />}
     {fm?.updatedDate && <meta property="article:modified_time" content={isoDate(fm.updatedDate)} />}
     <meta name="twitter:card" content="summary_large_image" />
