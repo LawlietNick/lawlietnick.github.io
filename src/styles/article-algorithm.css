@@ -29,8 +29,6 @@
   color: var(--muted);
   font-size: var(--font-size-ui-sm);
   font-weight: var(--font-weight-strong);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
 }
 
 .algorithm-flow {
@@ -145,8 +143,6 @@
   color: var(--algorithm-violet);
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-bold);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
 }
 
 .algorithm-machine h3,

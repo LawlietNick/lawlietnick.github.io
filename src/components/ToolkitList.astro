@@ -26,7 +26,7 @@ const Heading = compact ? "h3" : "h2";
               <Heading>{entry.title}</Heading>
               {compact && <span class="tk-arrow" aria-hidden="true">→</span>}
               <p>{entry.summary}</p>
-              {!compact && entry.cta && <span class="tk-cta">{entry.cta}<span aria-hidden="true"> →</span></span>}
+              {!compact && entry.cta && <span class="tk-cta">{entry.cta}</span>}
             </div>
           </a>
         </li>

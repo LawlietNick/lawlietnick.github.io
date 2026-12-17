@@ -95,7 +95,7 @@ const c = fi
     scroll-margin-top: 3.5rem;
   }
   @container page (min-width: 46rem) {
-    .about-hero { grid-template-columns: 1.35fr 1fr; gap: 4rem; }
+    .about-hero { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 4rem; }
   }
   .about-hero__title {
     margin: 0 0 1.5rem;
@@ -194,8 +194,6 @@ const c = fi
     color: var(--muted);
     font-size: var(--font-size-ui-xs);
     font-weight: var(--font-weight-medium);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
   }
   .about-employer__details strong,
   .about-employer__role {

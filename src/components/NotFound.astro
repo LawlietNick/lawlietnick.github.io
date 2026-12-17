@@ -56,7 +56,7 @@ const copy = fi
         data-link-area="404"
         data-link-type="article-archive"
         data-link-level="primary"
-      >{copy.cta} <span aria-hidden="true">→</span></ButtonLink>
+      >{copy.cta}</ButtonLink>
     </div>
 
     <div class="not-found__visual">
@@ -288,8 +288,6 @@ const copy = fi
     color: var(--ink);
     font-size: 0.72rem;
     font-weight: var(--font-weight-bold);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
 
   .not-found__bubble::after {
@@ -333,9 +331,7 @@ const copy = fi
     color: var(--ink);
     font-size: 0.68rem;
     font-weight: var(--font-weight-bold);
-    letter-spacing: 0.055em;
     line-height: 1.4;
-    text-transform: uppercase;
   }
 
   .not-found__caption-arrow { flex: none; font-size: 1rem; }
@@ -396,10 +392,10 @@ const copy = fi
   .not-found__registration i:nth-child(3) { bottom: 0; }
 
   @media (max-width: 52rem) {
-    .not-found__main { grid-template-columns: 1fr; min-height: 0; }
+    .not-found__main { grid-template-columns: minmax(0, 1fr); min-height: 0; }
     .not-found__visual { min-height: clamp(31rem, 82vw, 40rem); }
     .not-found__cameo { right: -1rem; bottom: -2rem; width: clamp(9rem, 27vw, 13rem); }
-    .not-found__archive { grid-template-columns: minmax(12rem, 0.8fr) 1fr; }
+    .not-found__archive { grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1fr); }
     .not-found__closing { grid-column: 1 / -1; }
   }
 
@@ -413,7 +409,7 @@ const copy = fi
     .not-found__marks { right: 2.75rem; top:-2.25rem; width: 3rem; }
     .not-found__cameo { right: -0.25rem; bottom: -1.5rem; width: 8rem; }
     .not-found__bubble { top: 5%; right: 68%; max-width: 9rem; font-size: 0.6rem; }
-    .not-found__archive { grid-template-columns: 1fr; margin: 0.75rem; padding: 1.25rem 1rem 0; }
+    .not-found__archive { grid-template-columns: minmax(0, 1fr); margin: 0.75rem; padding: 1.25rem 1rem 0; }
     .not-found__archive img {
       width: 100%;
       height: auto;

@@ -26,7 +26,7 @@ const latestLabel = fi ? "Uusin juttu" : "Latest article";
         data-link-type="article-archive"
         data-link-level="secondary"
       >
-        {allLabel}<span aria-hidden="true"> →</span>
+        {allLabel}
       </a>
     )}
   </header>
@@ -118,7 +118,7 @@ const latestLabel = fi ? "Uusin juttu" : "Latest article";
 
   .recent-posts__header h2 {
     margin: 0;
-    font-size: 1.6rem;
+    font-size: clamp(1.8rem, 4.5cqi, 2.7rem);
   }
 
   .recent-posts__rule {
@@ -228,6 +228,10 @@ const latestLabel = fi ? "Uusin juttu" : "Latest article";
 
   .featured-post__body {
     flex: 1;
+  }
+
+  :is(.featured-post__body, .supporting-post__link) p {
+    max-inline-size: 65ch;
   }
 
   .recent-posts__meta {
