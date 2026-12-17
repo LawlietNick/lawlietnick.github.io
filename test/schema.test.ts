@@ -487,3 +487,16 @@ test("isoDate writes calendar days as Helsinki midnight with the day's offset", 
   assert.equal(isoDate("2026-10-25"), "2026-10-25T00:00:00+03:00");
   assert.equal(isoDate("not a date"), undefined);
 });
+
+test("Finnish pages describe the Person and WebSite in Finnish; the identity stays shared", () => {
+  const fi = graph({ canonicalUrl: url("/fi/minusta/"), pathname: "/fi/minusta/", pageType: "about", title: "Minusta", language: "fi" });
+  const en = graph({ canonicalUrl: url("/about/"), pathname: "/about/", pageType: "about", title: "About", language: "en" });
+  assert.equal(node(fi, "Person").jobTitle, siteConfig.person.fi.jobTitle);
+  assert.equal(node(fi, "Person").description, siteConfig.person.fi.description);
+  assert.equal(node(fi, "WebSite").description, siteConfig.website.fi.description);
+  assert.equal(node(en, "Person").jobTitle, siteConfig.person.jobTitle);
+  assert.equal(node(en, "Person").description, siteConfig.person.description);
+  assert.equal(node(en, "WebSite").description, siteConfig.website.description);
+  assert.equal(node(fi, "Person")["@id"], node(en, "Person")["@id"]);
+  assert.deepEqual(node(fi, "Person").sameAs, node(en, "Person").sameAs);
+});

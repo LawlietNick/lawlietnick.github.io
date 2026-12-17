@@ -15,6 +15,8 @@ export const siteConfig = {
   website: {
     name: siteName,
     description: "Digital measurement, SEO and analytics consulting by Niko Karppinen.",
+    // Finnish text for the structured data on /fi/ pages.
+    fi: { description: "Niko Karppisen digitaalisen mittaamisen, hakukoneoptimoinnin ja analytiikan konsultointi." },
     atomFeedPath: "/atom.xml",
   },
   person: {
@@ -25,6 +27,11 @@ export const siteConfig = {
     profileDateModified: "2026-11-25",
     jobTitle: "Senior SEO & Analytics Consultant",
     description: "Niko Karppinen helps teams make digital work measurable through SEO, analytics, technical implementation and AI-assisted workflows.",
+    // Finnish text for the structured data on /fi/ pages; matches the visible Finnish copy.
+    fi: {
+      jobTitle: "SEO- ja analytiikkakonsultti",
+      description: "Niko Karppinen auttaa tiimejä saamaan luotettavaa dataa ja selkeämpiä päätöksiä hakukoneoptimoinnin, analytiikan ja teknisten toteutusten avulla.",
+    },
     employerId: "https://agencybobble.com/#organization",
     employerName: "Agency Bobble",
     employerMonogram: "AB",

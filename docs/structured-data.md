@@ -19,6 +19,9 @@ author, and article author metadata.
 `https://karppinen.one/about/` on English pages and
 `https://karppinen.one/fi/minusta/` on Finnish pages. The identity stays the
 single `@id` `https://karppinen.one/#person` in both languages.
+On Finnish pages `Person.jobTitle`, `Person.description` and
+`WebSite.description` come from the `fi` objects in `src/data/site.js`, so the
+markup matches the visible Finnish copy.
 
 `Person.worksFor` embeds Agency Bobble's Organization type, name, and canonical
 URL alongside its external `@id`. This keeps the relationship self-contained
