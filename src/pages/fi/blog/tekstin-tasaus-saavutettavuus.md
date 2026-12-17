@@ -35,6 +35,9 @@ citations:
   - name: "An eight experiment sequence to determine reading equality"
     url: "https://doi.org/10.1016/S0378-7206(98)00059-7"
     type: "ScholarlyArticle"
+  - name: "Facilitating reading for people with dyslexia: a narrative review of recommendations for text formatting"
+    url: "https://doi.org/10.51358/id.v21i2.1189"
+    type: "ScholarlyArticle"
   - name: "Web Content Accessibility Guidelines (WCAG) 2.2"
     url: "https://www.w3.org/TR/WCAG22/"
   - name: "Understanding Success Criterion 1.4.8: Visual Presentation"
@@ -99,6 +102,7 @@ Keskitetyssä kappaleessa jokainen rivi alkaa eri kohdasta. Yhden rivinvaihdon k
 
 [WebAIMin typografiaohjeen](https://webaim.org/techniques/textlayout/) mukaan vasemmalle tasattu teksti on lähes aina helpoin ratkaisu vasemmalta oikealle luettavissa kielissä. Myös British Dyslexia Association suosittelee vasemmalle tasausta ilman molempien reunojen tasausta, jotta rivien alut ja loput löytyvät helpommin ja sanavälit säilyvät tasaisina.
 
+Dysleksian tekstimuotoilusuosituksia läpikäyvä [katsaus](https://doi.org/10.51358/id.v21i2.1189) suosittaa vasenta tasausta samasta syystä: kun rivit eivät pääty samaan kohtaan, katseen kohdistaminen helpottuu. Keskitettyä tekstiä katsaus ei käsittele suoraan, joten sen sopimattomuus on päätelmä eikä mittaustulos.
 W3C:n Low Vision Accessibility Task Force -työryhmän [täydentävä ohje](https://www.w3.org/WAI/GL/low-vision-a11y-tf/wiki/Supplemental_Guidance%3A_Text_Justification) nostaa esiin saman mekanismin. Usean rivin keskitetty teksti tekee seuraavan rivin aloituskohdasta vaihtelevan, mikä voi vaikeuttaa tasaisen lukurytmin säilyttämistä. Ohje on informatiivinen suositus, ei itsenäinen WCAG-vaatimus.
 
 <figure>
@@ -268,6 +272,8 @@ Keskitetty teksti toimii lyhyissä, erillisissä elementeissä, joiden tehtävä
 - **Vertaisarvioitu silmänliiketutkimus:** Scaltritti, M., Miniukovich, A., Venuti, P. et al. (2019). <a href="https://doi.org/10.1038/s41598-019-49051-x" lang="en" hreflang="en"><em>Investigating Effects of Typographic Variables on Webpage Reading Through Eye Movements</em></a>. Scientific Reports, 9, 12711. Suurempi vasemmalle tasatun tekstin osuus liittyi pienempään fiksaatiomäärään todellisia verkkosivuja luettaessa.
 
 - **Vertaisarvioitu tutkimussarja:** Coll, J. H., Fjermestad, J. & Coll, R. (1998). <a href="https://doi.org/10.1016/S0378-7206(98)00059-7" lang="en" hreflang="en"><em>An eight experiment sequence to determine reading equality</em></a>. Information & Management, 34(4), 231–242. Kahdeksan kokeen sarjassa tasaustapojen välillä löytyi vain yksi merkitsevä ero lukuajassa eikä merkitseviä eroja muistamisessa.
+
+- **Vertaisarvioitu katsaus:** Camargo, M. C., Barela, J. Â., Teixeira, L. F. & Paschoarelli, L. C. (2024). <a href="https://doi.org/10.51358/id.v21i2.1189" lang="en" hreflang="en"><em>Facilitating reading for people with dyslexia: a narrative review of recommendations for text formatting</em></a>. InfoDesign, 21(2). Katsaus suosittaa vasenta tasausta dysleksiaa varten; keskitetyn tekstin sopimattomuus on pääteltyä.
 
 - **WCAG-standardi:** W3C. <a href="https://www.w3.org/TR/WCAG22/" lang="en" hreflang="en"><em>Web Content Accessibility Guidelines 2.2</em></a>. Onnistumiskriteerit 1.4.4, 1.4.8 ja 1.4.10.
 

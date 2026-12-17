@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/Base.astro
 title: "Centered or left-aligned text? How alignment affects online readability"
-documentTitle: "Text alignment and online readability | Niko Karppinen"
-description: "Text alignment affects reading flow, scannability, and accessibility. Learn when centering works and why body text should usually be left-aligned."
+documentTitle: "Text alignment: why body text should be left-aligned"
+description: "Centered text makes long paragraphs harder to read. When centering works, why body text should be left-aligned, and how alignment affects accessibility."
 date: 2026-07-21
 category: accessibility
 tags: ["accessibility", "typography", "usability", "WCAG"]
@@ -26,6 +26,9 @@ mentions:
 citations:
   - name: "The influence of line spacing and text alignment on visual search of web pages"
     url: "https://doi.org/10.1016/j.displa.2007.04.003"
+    type: "ScholarlyArticle"
+  - name: "Facilitating reading for people with dyslexia: a narrative review of recommendations for text formatting"
+    url: "https://doi.org/10.51358/id.v21i2.1189"
     type: "ScholarlyArticle"
   - name: "Web Content Accessibility Guidelines (WCAG) 2.2"
     url: "https://www.w3.org/TR/WCAG22/"
@@ -173,6 +176,7 @@ The precise conclusion is therefore:
 
 > Long centered text is not a WCAG failure in itself, but avoiding it is a well-founded accessibility and usability recommendation.
 
+A [narrative review of text formatting recommendations for dyslexia](https://doi.org/10.51358/id.v21i2.1189) recommends left alignment for the same reason: when lines do not end in the same place, it is easier to direct the eyes. The review does not address centered text directly, so its unsuitability is an inference, not a measured result.
 The W3C Low Vision Accessibility Task Force's [supplemental guidance](https://www.w3.org/WAI/GL/low-vision-a11y-tf/wiki/Supplemental_Guidance%3A_Text_Justification) also recommends avoiding centered alignment for text blocks longer than one sentence. This is useful practical guidance, not a standalone WCAG requirement.
 
 That distinction is worth preserving. Otherwise, a good practice accidentally turns into an invented legal clause, and the meeting gains a new side plot.
@@ -243,6 +247,7 @@ When content is intended to be read, the latter is usually the right choice.
 ## Sources
 
 - **Peer-reviewed study:** Ling, J. & van Schaik, P. (2007). [*The influence of line spacing and text alignment on visual search of web pages*](https://doi.org/10.1016/j.displa.2007.04.003). Displays, 28(2), 60–67. The study examines the effects of left-aligned and fully justified text on visual search.
+- **Peer-reviewed review:** Camargo, M. C., Barela, J. Â., Teixeira, L. F. & Paschoarelli, L. C. (2024). [*Facilitating reading for people with dyslexia: a narrative review of recommendations for text formatting*](https://doi.org/10.51358/id.v21i2.1189). InfoDesign, 21(2). Recommends left alignment for dyslexia; the unsuitability of centered text is inferred.
 - **WCAG standard:** W3C. [*Web Content Accessibility Guidelines 2.2*](https://www.w3.org/TR/WCAG22/). Success Criteria 1.4.4, 1.4.8, and 1.4.10.
 - **W3C explanatory guidance:** W3C. [*Understanding Success Criterion 1.4.8: Visual Presentation*](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html). An explanation of the Level AAA criterion for the visual presentation of text blocks.
 - **W3C educational resource:** W3C Web Accessibility Initiative. [*Page Structure Tutorial*](https://www.w3.org/WAI/tutorials/page-structure/). Guidance on clear structure and presentation for web content.
