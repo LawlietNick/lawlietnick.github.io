@@ -491,7 +491,7 @@ test("isoDate writes calendar days as Helsinki midnight with the day's offset", 
 test("Finnish pages describe the Person and WebSite in Finnish; the identity stays shared", () => {
   const fi = graph({ canonicalUrl: url("/fi/minusta/"), pathname: "/fi/minusta/", pageType: "about", title: "Minusta", language: "fi" });
   const en = graph({ canonicalUrl: url("/about/"), pathname: "/about/", pageType: "about", title: "About", language: "en" });
-  assert.equal(node(fi, "Person").jobTitle, siteConfig.person.fi.jobTitle);
+  assert.equal(node(fi, "Person").jobTitle, siteConfig.person.jobTitle);
   assert.equal(node(fi, "Person").description, siteConfig.person.fi.description);
   assert.equal(node(fi, "WebSite").description, siteConfig.website.fi.description);
   assert.equal(node(en, "Person").jobTitle, siteConfig.person.jobTitle);

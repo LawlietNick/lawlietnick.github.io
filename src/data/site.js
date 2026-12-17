@@ -27,9 +27,9 @@ export const siteConfig = {
     profileDateModified: "2026-11-25",
     jobTitle: "Senior SEO & Analytics Consultant",
     description: "Niko Karppinen helps teams make digital work measurable through SEO, analytics, technical implementation and AI-assisted workflows.",
-    // Finnish text for the structured data on /fi/ pages; matches the visible Finnish copy.
+    // Finnish description for the structured data on /fi/ pages. jobTitle stays the
+    // official English title in both languages, as the Finnish pages show it.
     fi: {
-      jobTitle: "SEO- ja analytiikkakonsultti",
       description: "Niko Karppinen auttaa tiimejä saamaan luotettavaa dataa ja selkeämpiä päätöksiä hakukoneoptimoinnin, analytiikan ja teknisten toteutusten avulla.",
     },
     employerId: "https://agencybobble.com/#organization",

@@ -331,7 +331,7 @@ export function buildSchemaGraph(options: SchemaOptions) {
     givenName: siteConfig.person.givenName,
     familyName: siteConfig.person.familyName,
     url: absoluteUrl(language === "fi" ? "/fi/minusta/" : siteConfig.person.aboutPath),
-    jobTitle: (language === "fi" && siteConfig.person.fi?.jobTitle) || siteConfig.person.jobTitle,
+    jobTitle: siteConfig.person.jobTitle,
     worksFor: {
       "@type": "Organization",
       "@id": siteConfig.person.employerId,
