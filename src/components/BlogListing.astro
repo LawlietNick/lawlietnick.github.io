@@ -59,7 +59,7 @@ const featuredTag = categoryLabel(featured?.category, fi);
     position: relative;
     display: grid; gap: 0;
     text-decoration: none; color: inherit;
-    border: 1px solid var(--line); border-radius: var(--radius-lg); corner-shape: squircle;
+    border: 1px solid var(--card-line); border-radius: var(--radius-lg); corner-shape: squircle;
     overflow: hidden; background: var(--bg);
     transition: border-color var(--duration-base) var(--ease-standard);
   }
@@ -67,7 +67,7 @@ const featuredTag = categoryLabel(featured?.category, fi);
     .blog-featured { grid-template-columns: 1.2fr 1fr; }
     .blog-featured .blog-media { min-height: 100%; }
   }
-  .blog-featured:is(:hover, :focus-visible) { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .blog-featured:is(:hover, :focus-visible) { border-color: color-mix(in srgb, var(--accent) 45%, var(--card-line)); }
   .blog-featured .blog-media { min-height: 15rem; }
   .blog-featured__body { display: flex; flex-direction: column; gap: 0.8rem; padding: 2rem; }
   .blog-featured__body h2 { margin: 0; font-size: clamp(1.5rem, 3.2cqi, 2.1rem); }

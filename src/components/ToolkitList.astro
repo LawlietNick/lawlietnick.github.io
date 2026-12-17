@@ -114,7 +114,7 @@ const Heading = compact ? "h3" : "h2";
   .tk-featured { border-radius: var(--radius-lg); corner-shape: squircle; }
   .tk-card { border-radius: var(--radius-md); corner-shape: squircle; grid-template-rows: auto 1fr; }
   .tk-featured:is(:hover, :focus-visible), .tk-card:is(:hover, :focus-visible) {
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--card-line));
   }
 
   .tk-media { overflow: hidden; min-height: 15rem; }
@@ -153,7 +153,7 @@ const Heading = compact ? "h3" : "h2";
     text-decoration: none;
     overflow: hidden;
     background: var(--color-surface);
-    border: 1px solid var(--line);
+    border: 1px solid var(--card-line);
     border-radius: var(--radius-lg);
     corner-shape: squircle;
     transition: border-color var(--duration-base) var(--ease-standard);

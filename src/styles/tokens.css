@@ -20,6 +20,8 @@
   --color-bg: light-dark(var(--color-neutral-050), oklch(17% 0.008 286));
   --color-muted: light-dark(var(--color-neutral-700), var(--color-neutral-500));
   --color-line: light-dark(var(--color-neutral-200), oklch(25% 0.008 286));
+  /* Content card edges. Dark mode needs a stronger edge than hairlines to separate cards from the page. */
+  --color-card-line: light-dark(var(--color-line), oklch(36% 0.008 286));
   --color-surface: color-mix(in srgb, var(--color-ink) 4%, var(--color-bg));
   --color-surface-raised: color-mix(in srgb, var(--color-bg) 98%, transparent);
   --color-accent-soft: color-mix(in srgb, var(--color-accent) 8%, transparent);
@@ -29,6 +31,7 @@
   --bg: var(--color-bg);
   --muted: var(--color-muted);
   --line: var(--color-line);
+  --card-line: var(--color-card-line);
   --accent: var(--color-accent);
   --pop: var(--color-pop);
 

@@ -83,7 +83,7 @@ The site supports light and dark themes through `color-scheme` and `light-dark()
 --color-accent-panel: color-mix(in srgb, var(--color-accent) 5%, var(--color-bg));
 ```
 
-Semantic aliases are `--ink`, `--bg`, `--muted`, `--line`, `--accent`, and `--pop`.
+Semantic aliases are `--ink`, `--bg`, `--muted`, `--line`, `--accent`, and `--pop`. Content cards (article cards, toolkit tiles, editorial hero panels, resource cards) use `--card-line` for their border: it equals `--line` in light mode and is stronger in dark mode. Dividers, tables and tool controls keep `--line`.
 
 - Use `--accent` for links, emphasis, and quiet active states.
 - Use `--pop` for the yellow comic accent, badges, and primary tactile moments. Text on `--pop` is always `--color-neutral-950`, never `--ink` (white in dark mode).
@@ -161,7 +161,7 @@ Use `ButtonLink.astro` rather than recreating CTA markup.
 - `.eyebrow` and `.label`: compact uppercase violet labels with tracking.
 - `.badge`: yellow pill label with a crisp border and small hard shadow. Use `Badge.astro` for repeated badges.
 - `.featured-label`: framed label overlapping the top edge of a featured article or selected resource card. Reuse the same theme-aware background, border and compact typography; the containing link stays positioned and allows the label to extend beyond its top edge.
-- `ServiceCard` `quiet`: low-key variant for pages where the card sits beside content cards (the home page tools and templates band). Hairline `--line` border, `--radius-lg`, `--font-display` sentence-case title, dotted shadow only on hover and focus. Hubs keep the default card.
+- `ServiceCard` `quiet`: low-key variant for pages where the card sits beside content cards (the home page tools and templates band). Hairline `--card-line` border, `--radius-lg`, `--font-display` sentence-case title, dotted shadow only on hover and focus. Hubs keep the default card.
 - `.featured-card`: shared hover treatment for article and resource cards, revealing a halftone pattern at the top right and changing the title to the accent color.
 - `.tag`: soft violet pill for categories or metadata.
 - `.byline`: compact flexible metadata row. It omits the author name, since all content is by Niko.

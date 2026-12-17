@@ -318,7 +318,7 @@
 .editorial-hero__panel {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
   border-radius: var(--radius-lg);
   corner-shape: squircle;
   background: var(--bg);
