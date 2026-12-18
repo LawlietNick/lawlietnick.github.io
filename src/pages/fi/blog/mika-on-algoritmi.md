@@ -214,11 +214,12 @@ Kun haluat arvioida, onko jokin toiminta algoritmi, kysy:
 <div class="algorithm-test" data-algo-test role="group" aria-labelledby="algo-test-title" hidden>
   <h3 id="algo-test-title">Onko tämä algoritmi?</h3>
   <div class="algorithm-test__presets" role="group" aria-label="Esimerkkitoiminnot">
-    <button type="button" data-preset="11111" aria-pressed="false">Toimiston jääkaapin täyttölaskenta</button>
-    <button type="button" data-preset="11111" aria-pressed="false">Sosiaalisen median syöte (artikkelin esimerkki)</button>
-    <button type="button" data-preset="10001" aria-pressed="false">Resepti, jossa lukee ”paista sopivasti”</button>
-    <button type="button" data-preset="00000" aria-pressed="false">Maanantaipalaveri</button>
+    <button type="button" data-preset="fridge" aria-pressed="false">Toimiston jääkaapin täyttölaskenta</button>
+    <button type="button" data-preset="feed" aria-pressed="false">Sosiaalisen median syöte (artikkelin esimerkki)</button>
+    <button type="button" data-preset="recipe" aria-pressed="false">Resepti, jossa lukee ”paista sopivasti”</button>
+    <button type="button" data-preset="meeting" aria-pressed="false">Maanantaipalaveri</button>
   </div>
+  <p class="algorithm-test__hint" data-algo-hint>Valitse esimerkki ja vastaa kysymyksiin itse. Voit myös arvioida omaa toimintoasi rastittamalla kohdat, joihin vastaus on kyllä.</p>
   <ul class="algorithm-test__questions">
     <li><label><input type="checkbox" data-q> Onko ratkaistava tehtävä tai tuotettava tulos rajattu selkeästi?</label></li>
     <li><label><input type="checkbox" data-q> Onko toiminta kuvattu täsmällisinä ja suoritettavina vaiheina?</label></li>
@@ -226,6 +227,7 @@ Kun haluat arvioida, onko jokin toiminta algoritmi, kysy:
     <li><label><input type="checkbox" data-q> Voidaanko sama ohje suorittaa uudelleen sallituilla lähtötiedoilla ilman, että suorittajan täytyy keksiä puuttuvia ohjeita?</label></li>
     <li><label><input type="checkbox" data-q> Onko suorituksen tuottama tulos tai päättymisehto määritelty?</label></li>
   </ul>
+  <button type="button" class="algorithm-test__reveal" data-algo-reveal hidden>Näytä oikea vastaus</button>
   <p class="algorithm-test__result" data-algo-result role="status"></p>
 </div>
 
@@ -316,16 +318,83 @@ Jos kaikkiin kysymyksiin löytyy vastaus, toimintaa voidaan todennäköisesti ku
     var boxes = [].slice.call(box.querySelectorAll("[data-q]"));
     var presets = [].slice.call(box.querySelectorAll("[data-preset]"));
     var result = box.querySelector("[data-algo-result]");
+    var hint = box.querySelector("[data-algo-hint]");
+    var reveal = box.querySelector("[data-algo-reveal]");
     var plain = document.querySelector("[data-algo-questions]");
     if (plain) plain.hidden = true;
+    // Correct answers with a one-line reason per question, in question order.
+    var answers = {
+      fridge: { name: "Jääkaapin täyttölaskenta", is: true, a: [
+        [1, "Tehtävä on rajattu: riittävätkö juomat seuraavaan täyttöön asti."],
+        [1, "Laskenta etenee samoina vaiheina: juomamäärä, kulutus päivässä ja päivät täyttöön."],
+        [1, "Vertailu kertoo, tilataanko lisää vai riittävätkö juomat."],
+        [1, "Saman laskun voi tehdä uudelleen toisella juomamäärällä, kulutusarviolla ja täyttöpäivällä."],
+        [1, "Tulos on yksi kahdesta: tilaa lisää tai juomat riittävät."]
+      ] },
+      feed: { name: "Sosiaalisen median syöte", is: true, a: [
+        [1, "Tehtävä on rajattu: missä järjestyksessä julkaisut näytetään."],
+        [1, "Pisteet lasketaan, julkaisut järjestetään ja korkeimmat valitaan."],
+        [1, "Painot ja kaava kertovat, miten jokainen julkaisu pisteytetään."],
+        [1, "Sama kaava toimii uusille julkaisuille ja eri painoille."],
+        [1, "Tuloksena on järjestetty syöte."]
+      ] },
+      recipe: { name: "”Paista sopivasti” -resepti", is: false, a: [
+        [1, "Lopputulos on rajattu: valmis ruoka."],
+        [0, "”Paista sopivasti” ei ole täsmällinen vaihe, vaan arvio."],
+        [0, "Ohje ei kerro, milloin paistaminen lopetetaan ja siirrytään seuraavaan vaiheeseen."],
+        [0, "Eri tekijät tulkitsevat ”sopivasti” eri tavalla, joten puuttuva ohje täytyy keksiä itse."],
+        [1, "Valmis ruoka on määritelty lopputulos."]
+      ] },
+      meeting: { name: "Maanantaipalaveri", is: false, a: [
+        [0, "Palaverin tulosta ei yleensä rajata etukäteen."],
+        [0, "Keskustelu ei etene täsmällisinä vaiheina."],
+        [0, "Siirtymiä aiheesta toiseen ei ole sidottu ehtoihin."],
+        [0, "Kaksi palaveria samoilla tiedoilla päätyy harvoin samaan lopputulokseen."],
+        [0, "Palaveri päättyy, kun kalenterivaraus loppuu, ei kun tulos on valmis."]
+      ] }
+    };
+    var current = null;
     var touched = false;
+    var shown = false;
+    var notes = boxes.map(function (c) {
+      var n = document.createElement("p");
+      n.className = "algorithm-test__answer";
+      n.hidden = true;
+      c.closest("li").appendChild(n);
+      return n;
+    });
     function list(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " ja " + a[a.length - 1]; }
+    function hideAnswers() {
+      shown = false;
+      notes.forEach(function (n) { n.hidden = true; });
+    }
     function update() {
+      if (current) {
+        var ex = answers[current];
+        if (!shown) {
+          delete result.dataset.state;
+          result.textContent = "";
+          return;
+        }
+        var right = 0;
+        boxes.forEach(function (c, i) {
+          var yes = ex.a[i][0] === 1;
+          var match = c.checked === yes;
+          if (match) right++;
+          notes[i].hidden = false;
+          notes[i].dataset.match = match ? "yes" : "no";
+          notes[i].textContent = (yes ? "Kyllä. " : "Ei. ") + ex.a[i][1] + (match ? " Vastasit samoin." : " Vastasit toisin.");
+        });
+        result.dataset.state = ex.is ? "yes" : "no";
+        result.textContent = "Vastasit samoin " + right + "/" + boxes.length + " kohdassa. " + ex.name +
+          (ex.is ? " on algoritmi." : " ei ole algoritmi.");
+        return;
+      }
       var missing = [];
       boxes.forEach(function (c, i) { if (!c.checked) missing.push(i + 1); });
       if (!touched) {
         delete result.dataset.state;
-        result.textContent = "Rastita kysymykset tai valitse esimerkki.";
+        result.textContent = "";
       } else if (!missing.length) {
         result.dataset.state = "yes";
         result.textContent = "Kaikkiin kysymyksiin löytyy vastaus. Toimintaa voidaan todennäköisesti kuvata algoritmina.";
@@ -338,16 +407,22 @@ Jos kaikkiin kysymyksiin löytyy vastaus, toimintaa voidaan todennäköisesti ku
     }
     presets.forEach(function (b) {
       b.addEventListener("click", function () {
-        touched = true;
-        boxes.forEach(function (c, i) { c.checked = b.dataset.preset.charAt(i) === "1"; });
+        current = b.dataset.preset;
+        boxes.forEach(function (c) { c.checked = false; });
         presets.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        hideAnswers();
+        hint.textContent = "Vastaa kysymyksiin esimerkin ”" + answers[current].name + "” kannalta ja paina sitten Näytä oikea vastaus.";
+        reveal.hidden = false;
         update();
       });
+    });
+    reveal.addEventListener("click", function () {
+      shown = true;
+      update();
     });
     boxes.forEach(function (c) {
       c.addEventListener("change", function () {
         touched = true;
-        presets.forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
         update();
       });
     });
