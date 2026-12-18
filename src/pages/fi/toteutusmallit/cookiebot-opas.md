@@ -1342,7 +1342,7 @@ Clarity-valinta lisää jonoon molempien tallennustyyppien `denied`-oletustilat 
       '',
       "  // Ota käyttöön vain, kun Cookiebotin IAB TCF -integraatio on käytössä.",
       '  // window.gtag_enable_tcf_support = true;',
-      '<' + '/script>'
+      '<\/script>'
     );
 
     output.textContent = lines.join('\n');
@@ -1520,7 +1520,7 @@ Jos WordPress-lisäosa lisää sivulle Google Tag Managerin, tarkista lopullinen
       lines.push(`  data-culture="${cookiebotCulture.value}"`);
     }
 
-    lines.push('  type="text/javascript"', '><' + '/script>');
+    lines.push('  type="text/javascript"', '><\/script>');
     cookiebotScriptOutput.textContent = lines.join('\n');
   }
 
@@ -1662,7 +1662,7 @@ Evästeluettelo (Cookie Declaration) on valinnainen. Lisää se sivulle, jolla h
       lines.push(`  data-culture="${cookiebotDeclarationCulture.value}"`);
     }
 
-    lines.push('  type="text/javascript"', '><' + '/script>');
+    lines.push('  type="text/javascript"', '><\/script>');
     cookiebotDeclarationOutput.textContent = lines.join('\n');
   }
 
