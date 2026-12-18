@@ -1371,7 +1371,7 @@ The Clarity option queues explicit denied defaults for both Clarity storage type
       '',
       "  // Enable only when Cookiebot's IAB TCF integration is active.",
       '  // window.gtag_enable_tcf_support = true;',
-      '<' + '/script>'
+      '<\/script>'
     );
 
     output.textContent = lines.join('\n');
@@ -1549,7 +1549,7 @@ If a WordPress plugin outputs Google Tag Manager, verify the final page source r
       lines.push(`  data-culture="${cookiebotCulture.value}"`);
     }
 
-    lines.push('  type="text/javascript"', '><' + '/script>');
+    lines.push('  type="text/javascript"', '><\/script>');
     cookiebotScriptOutput.textContent = lines.join('\n');
   }
 
@@ -1691,7 +1691,7 @@ The Cookie Declaration is optional. Add it where the site's discovered cookies a
       lines.push(`  data-culture="${cookiebotDeclarationCulture.value}"`);
     }
 
-    lines.push('  type="text/javascript"', '><' + '/script>');
+    lines.push('  type="text/javascript"', '><\/script>');
     cookiebotDeclarationOutput.textContent = lines.join('\n');
   }
 
