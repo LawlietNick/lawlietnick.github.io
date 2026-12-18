@@ -1,6 +1,7 @@
 ---
 layout: ../../../layouts/Base.astro
 title: "Cookiebot-opas"
+documentTitle: "Cookiebot-opas: käyttöönotto, Consent Mode ja testaus"
 description: "Vaiheittainen opas Cookiebotin käyttöönottoon sekä Google Consent Moden, Microsoft UET:n ja Clarityn suostumustilojen määrittämiseen ja testaamiseen."
 date: 2025-08-07
 updatedDate: 2026-09-28

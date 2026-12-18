@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Base.astro
 title: "Cookiebot guide"
+documentTitle: "Cookiebot setup: manual blocking, Consent Mode and testing"
 description: "A step-by-step guide to setting up Cookiebot and configuring and testing consent states for Google Consent Mode, Microsoft UET and Clarity."
 date: 2025-08-07
 updatedDate: 2026-09-22

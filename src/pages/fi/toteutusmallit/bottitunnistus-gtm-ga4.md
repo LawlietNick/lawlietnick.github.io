@@ -1,6 +1,7 @@
 ---
 layout: ../../../layouts/Base.astro
 title: "Bottitunnistus selaimessa: pisteytys Tag Managerille ja GA4:lle"
+documentTitle: "Bottitunnistus selaimessa: Tag Manager ja GA4"
 description: "Skripti tarkistaa selaimesta 10 bottiin viittaavaa signaalia, laskee pisteet ja vie tuloksen dataLayeriin. Kokeile skriptiä omalla selaimellasi."
 date: 2026-12-03
 image: /images/blog/browser-bot-detection.jpeg

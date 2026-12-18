@@ -30,8 +30,10 @@ import articleAlgorithmCss from "../styles/article-algorithm.css?inline";
 const fm = Astro.props.frontmatter;
 const classification = classifyPage(Astro.url.pathname, { ...fm, ...Astro.props });
 const { title, description = "", documentTitle } = fm ?? Astro.props;
-// pages/posts pass a page-specific title; the brand suffix is appended here (one place)
-const fullTitle = documentTitle ?? (title ? `${title} | ${siteName}` : siteName);
+// pages/posts pass a page-specific title; the brand suffix is appended here (one place),
+// only when the whole title still fits in 60 characters so search results don't cut the topic.
+const suffixedTitle = title ? `${title} | ${siteName}` : siteName;
+const fullTitle = documentTitle ?? (title && suffixedTitle.length > 60 ? title : suffixedTitle);
 const { schemaPageType, schemaItems = [], schemaService, breadcrumbParent } = Astro.props;
 const { banner = false } = Astro.props; // pages opt in to the footer CTA banner
 const { noindex = false } = fm ?? Astro.props;  // markdown pages carry it in frontmatter

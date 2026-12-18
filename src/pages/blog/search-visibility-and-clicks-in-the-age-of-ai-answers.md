@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Base.astro
 title: "Google’s AI answers are changing how we measure search visibility"
+documentTitle: "Google AI answers and how to measure search visibility"
 description: "AI visibility can grow without more organic clicks. How to interpret Google Search Console data and measure SEO results as search behaviour changes."
 date: 2026-11-09
 category: seo

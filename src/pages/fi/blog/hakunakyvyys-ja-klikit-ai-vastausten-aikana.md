@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Base.astro
 title: "Googlen AI-vastaukset muuttavat hakunäkyvyyden mittaamista"
-description: "AI-näkyvyys kasvaa, mutta orgaaniset klikit eivät välttämättä seuraa mukana. Katso, miten Google Search Consolen dataa kannattaa tulkita ja SEO:n tuloksia mitata."
+description: "AI-näkyvyys kasvaa, mutta orgaaniset klikit eivät välttämättä seuraa. Näin tulkitset Search Consolen dataa ja mittaat SEO:n tuloksia."
 date: 2026-11-09
 category: seo
 image: /images/blog/search-visibility-and-clicks-in-the-age-of-ai-answers.jpeg
