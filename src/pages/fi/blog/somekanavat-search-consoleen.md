@@ -49,15 +49,71 @@ Tarkista kaksi asiaa:
 
 ## Näin lisäät somekanavan Search Consoleen
 
-Vaiheet perustuvat Googlen ohjeeseen. Lainaan painikkeiden nimet englanninkielisestä käyttöliittymästä, joten suomenkielisessä Search Consolessa sanamuoto voi olla eri.
+Esimerkkinä on Instagram-tilin lisääminen. TikTokissa, X:ssä ja YouTubessa vaiheet ovat samat, mutta kirjautumis- ja lupanäkymät ovat kunkin palvelun omia. Painikkeiden nimet ovat englanninkielisestä käyttöliittymästä, joten suomenkielisessä Search Consolessa sanamuoto voi olla eri.
 
-1. Avaa [Search Console](https://search.google.com/search-console) ja kirjaudu oikealla Google-tilillä.
-2. Avaa vasemman reunan omaisuusvalikko ja valitse **Add property**. Vaihtoehtoisesti voit aloittaa Search Consolen aloitusnäkymästä, jossa somealustat näkyvät verkkosivuston lisäämisen rinnalla.
-3. Valitse **Add** sen alustan kohdalta, jonka haluat lisätä.
-4. Kirjaudu somepalveluun ja hyväksy yhteys. Varmista tässä kohdassa, että olet oikealla tilillä, jos hallinnoit useita.
-5. Kun omistajuus on todennettu, näet vahvistusviestin. Valitse **Go to property**.
+### 1. Avaa omaisuusvalikko
 
-Raportteihin tulee dataa muutaman päivän viiveellä. Alussa kaaviot ovat tyhjiä tai näyttävät vain päivät, joilta dataa on jo kerätty.
+Avaa [Search Console](https://search.google.com/search-console) ja kirjaudu oikealla Google-tilillä. Avaa vasemman reunan omaisuusvalikko ja valitse alimpana oleva **Add property**. Sen vieressä on merkintä *New options*.
+
+<figure>
+
+![Search Consolen omaisuusvalikko auki. Listan alareunassa on Add property -linkki ja sen vieressä sininen New options -merkki. Listan omaisuudet on sumennettu.](@assets/blog/search-console-lisaa-omaisuus-fi.jpeg)
+
+<figcaption>Add property löytyy omaisuusvalikon alareunasta. Kuvakaappaus Search Consolesta, omaisuuksien nimet sumennettu.</figcaption>
+</figure>
+
+### 2. Valitse alusta
+
+Search Console kysyy omaisuuden tyypin. Ikkunan yläosassa on verkkosivuston lisäys, ja sen alapuolella *New*-otsikon alla on neljä somealustaa. Valitse **Add** sen alustan kohdalta, jonka haluat lisätä.
+
+<figure>
+
+![Select a property type -ikkuna. Ylimpänä on Add a website -painike, ja sen alla New-otsikon alla Instagram, TikTok, X ja YouTube, kullakin oma Add-linkki.](@assets/blog/search-console-omaisuustyyppi-fi.jpeg)
+
+<figcaption>Somealustat näkyvät verkkosivuston rinnalla omana ryhmänään.</figcaption>
+</figure>
+
+### 3. Hyväksy yhteys Googlen puolella
+
+Google kertoo, että omistajuus todennetaan liittämällä sometili Google-tiliin. Instagramin kohdalla Google pyytää oikeutta nähdä profiilin perustiedot. Valitse **Agree and continue**.
+
+<figure>
+
+![Googlen ikkuna Allow Google access to your Instagram account. Tekstin mukaan Instagram-tili pitää liittää Google-tiliin omistajuuden todentamiseksi, ja Google voi nähdä profiilin perustiedot. Alareunassa Cancel ja Agree and continue.](@assets/blog/search-console-instagram-yhdistys-fi.jpeg)
+
+<figcaption>Omistajuus todennetaan liittämällä sometili Google-tiliin.</figcaption>
+</figure>
+
+### 4. Kirjaudu somepalveluun ja anna lupa
+
+Seuraavaksi aukeaa somepalvelun oma kirjautumisikkuna. Kirjaudu sillä tilillä, jonka haluat lisätä, ja hyväksy käyttöoikeus. Instagramissa pyynnön lähettäjä on *Google-IG*, ja pakollinen oikeus on profiilin ja median katselu. Tarkista tässä kohdassa tilin nimi, jos hallinnoit useita tilejä.
+
+<figure>
+
+![Instagramin lupaikkuna, jossa Google-IG pyytää pääsyä tiliin. Pakollinen oikeus on View profile and access media. Alareunassa Allow- ja Cancel-painikkeet.](@assets/blog/search-console-instagram-lupa-fi.jpeg)
+
+<figcaption>Instagram näyttää, mille tilille lupa annetaan. Valitse Allow.</figcaption>
+</figure>
+
+### 5. Avaa uusi omaisuus
+
+Kun omistajuus on todennettu, Search Console näyttää vahvistuksen ja tilin nimen. Valitse **Go to property**.
+
+<figure>
+
+![Property added successfully -ikkuna, jossa näkyy lisätty Instagram-tili vihreällä valintamerkillä. Tekstin mukaan datan näkymiseen raporteissa voi mennä enintään 48 tuntia. Alareunassa Done ja Go to property.](@assets/blog/search-console-omaisuus-lisatty-fi.jpeg)
+
+<figcaption>Vahvistusikkunan mukaan dataa voi joutua odottamaan enintään 48 tuntia.</figcaption>
+</figure>
+
+Vahvistusikkunan mukaan dataa kertyy raportteihin enintään 48 tunnin kuluessa. Googlen ohjesivulla puhutaan muutamasta päivästä. Alussa kaaviot ovat tyhjiä tai näyttävät vain päivät, joilta dataa on jo kerätty.
+
+<figure>
+
+![Uuden Instagram-omaisuuden Insights-sivu. Vasemmassa valikossa ovat Insights, Performance, Achievements ja Settings. Sivulla lukee, että dataa käsitellään ja kannattaa palata 48 tunnin kuluessa. Osoiterivillä omaisuuden tunniste alkaa sc-creator-profile.](@assets/blog/search-console-instagram-insights-fi.jpeg)
+
+<figcaption>Somekanavan omaisuudessa on sivustoa suppeampi valikko. Osoiterivillä näkyy sama sc-creator-profile-tunniste, jota rajapinta käyttää.</figcaption>
+</figure>
 
 **Toista vaiheet jokaiselle tilille.** Jokainen alusta ja jokainen saman alustan tili on oma omaisuutensa. Kaksi YouTube-kanavaa ja yksi Instagram-tili tarkoittavat kolmea omaisuutta.
 
@@ -70,6 +126,19 @@ Google tarkistaa omistajuuden säännöllisesti. Jos yhteys katkeaa esimerkiksi 
 Data ei katoa. Uudelleentodennuksen jälkeen näet samat raportit, eikä dataa tarvitse kerätä alusta.
 
 Käytännössä tämä kannattaa kirjata siihen dokumentaatioon, jossa pidetään listaa tunnuksista ja vastuuhenkilöistä. Muuten katkos huomataan vasta, kun joku kaipaa raporttia.
+
+## Anna käyttöoikeus muille
+
+Somekanavan omaisuutta hallitaan samalla tavalla kuin sivuston omaisuutta. Valitse **Settings** ja sitten **Users and permissions**. **Add user** -painikkeella voit antaa oikeuden esimerkiksi kollegalle tai toimistolle. Samasta Settings-näkymästä omaisuuden voi myös poistaa.
+
+<figure>
+
+![Add user -ikkuna, jossa on sähköpostiosoitekenttä ja käyttöoikeustason valinta. Esimerkkiosoite on esimerkki@esimerkkiyritys.fi ja tasoksi on valittu Owner.](@assets/blog/search-console-lisaa-kayttaja-fi.jpeg)
+
+<figcaption>Käyttäjä lisätään sähköpostiosoitteella samaan tapaan kuin sivuston omaisuuteen.</figcaption>
+</figure>
+
+Näin tilin lisääjän ei tarvitse olla sama henkilö, joka lukee raportteja. Sometilin tunnukset tarvitaan vain todennukseen.
 
 ## Mitä raportit näyttävät?
 
@@ -135,7 +204,7 @@ Ei tällä hetkellä. Tuettuja alustoja ovat Instagram, TikTok, X ja YouTube.
 <details>
 <summary>Miksi raportit ovat tyhjiä?</summary>
 
-Datan kerääminen kestää muutaman päivän omaisuuden lisäämisen jälkeen. Jos raportit ovat tyhjiä pidempään, tilin sisältö ei todennäköisesti näy Googlen hakutuloksissa, Discoverissa tai Google Newsissa.
+Datan kerääminen kestää omaisuuden lisäämisen jälkeen 48 tunnista muutamaan päivään. Jos raportit ovat tyhjiä pidempään, tilin sisältö ei todennäköisesti näy Googlen hakutuloksissa, Discoverissa tai Google Newsissa.
 
 </details>
 
