@@ -8,7 +8,6 @@ tags: ["SEO", "Search Console", "YouTube", "Instagram", "TikTok", "raportointi"]
 image: /images/blog/social-media-accounts-google-search-console.jpeg
 imageAlt: "Silmälasipäinen kilpikonna liittää johdon hakupaneeliin, jossa on hakukenttä ja nouseva pylväskaavio. Paneeliin on kytketty neljä kanavaa: kamera, toistopainike, nuotti ja puhekupla."
 imageCredit: "Luotu OpenAI ImageGenillä"
-draft: true
 citations:
   - name: "Search Console Help: About platform properties in Search Console"
     url: "https://support.google.com/webmasters/answer/17148418"
