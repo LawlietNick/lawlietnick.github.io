@@ -59,7 +59,7 @@ Avaa [Search Console](https://search.google.com/search-console) ja kirjaudu oike
 
 ![Search Consolen omaisuusvalikko auki. Listan alareunassa on Add property -linkki ja sen vieressä sininen New options -merkki. Listan omaisuudet on sumennettu.](@assets/blog/search-console-lisaa-omaisuus-fi.jpeg)
 
-<figcaption>Add property löytyy omaisuusvalikon alareunasta. Kuvakaappaus Search Consolesta, omaisuuksien nimet sumennettu.</figcaption>
+<figcaption>Add property löytyy omaisuusvalikon alareunasta. Kuvakaappaukset ovat Search Consolesta. Omaisuuksien nimet on sumennettu, ja kuvissa näkyvä tilin nimi ja profiilikuva on vaihdettu esimerkkiä varten.</figcaption>
 </figure>
 
 ### 2. Valitse alusta
