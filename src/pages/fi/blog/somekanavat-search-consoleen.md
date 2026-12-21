@@ -5,6 +5,9 @@ description: "Search Console näyttää nyt myös, miten Instagram-, TikTok-, X-
 date: 2026-12-21
 category: seo
 tags: ["SEO", "Search Console", "YouTube", "Instagram", "TikTok", "raportointi"]
+image: /images/blog/social-media-accounts-google-search-console.jpeg
+imageAlt: "Silmälasipäinen kilpikonna liittää johdon hakupaneeliin, jossa on hakukenttä ja nouseva pylväskaavio. Paneeliin on kytketty neljä kanavaa: kamera, toistopainike, nuotti ja puhekupla."
+imageCredit: "Luotu OpenAI ImageGenillä"
 draft: true
 citations:
   - name: "Search Console Help: About platform properties in Search Console"
