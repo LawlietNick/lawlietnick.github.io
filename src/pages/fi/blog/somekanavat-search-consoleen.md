@@ -17,17 +17,21 @@ citations:
     url: "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms"
 ---
 
-Search Console ei ole enää pelkästään verkkosivuston työkalu. Siihen voi lisätä myös Instagram-, TikTok-, X- ja YouTube-tilit, ja niistä saa samat perustiedot kuin sivustosta: millä hauilla sisältö löytyy, kuinka usein se näkyy ja kuinka moni klikkaa.
+Search Console ei ole enää pelkkä verkkosivuston työkalu. Sinne voi nyt lisätä myös Instagramin, TikTokin, X:n ja YouTuben.
 
-Google kutsuu näitä nimellä *platform properties*. Tässä artikkelissa käytän sanaa alustaomaisuus. Käyn läpi, miten tilit lisätään, mitä raportit kertovat ja mitä ne jättävät kertomatta.
+Saat somekanavista samat perustiedot kuin sivustosta: millä hauilla sisältö löytyy, kuinka usein se näkyy ja kuinka moni klikkaa.
 
-## Mitä somekanavat Search Consolessa tarkoittavat?
+Google kutsuu näitä nimellä *platform properties*. Minä puhun alustaomaisuuksista, koska parempaa suomennosta ei vielä ole. Ehdotuksia otetaan vastaan.
 
-Jokainen sometili tai kanava on Search Consolessa oma omaisuutensa, samaan tapaan kuin verkkotunnus tai URL-etuliite. Raportit näyttävät, miten tilin sisältö menestyy Google-haussa sekä Discoverissa ja Google Newsissa, jos sisältö näkyy niissä.
+## Mikä alustaomaisuus on?
+
+Jokainen sometili on Search Consolessa oma omaisuutensa, eli samanlainen kuin verkkotunnus tai URL-etuliite. Raportit näyttävät, miten tilin sisältö pärjää Google-haussa. Mukana ovat myös Discover ja Google News, jos sisältö näkyy niissä.
 
 Google julkisti ominaisuuden [7.7.2026](https://developers.google.com/search/blog/2026/07/search-console-social-video-platforms) ja kertoi [29.7.2026](https://developers.google.com/search/blog/2026/07/platform-properties-social-video-guide), että se on kaikkien käytettävissä. Joulukuussa 2026 alustaomaisuudet tulivat myös [Search Consolen rajapintaan ja BigQuery-vientiin](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms).
 
 Ominaisuus mittaa vain näkyvyyttä Googlessa. Se ei kerro, miten sisältö menestyy itse somepalvelussa.
+
+Miksi tällä on väliä? SEO on kanava muiden joukossa, ja ihmiset löytävät Googlesta muutakin kuin verkkosivuja. Tähän asti somekanavien hakuliikenne on ollut arvailun varassa.
 
 ## Mitkä somekanavat voi lisätä?
 
@@ -38,33 +42,33 @@ Ominaisuus mittaa vain näkyvyyttä Googlessa. Se ei kerro, miten sisältö mene
 - X
 - YouTube
 
-Esimerkiksi Facebook, LinkedIn ja Pinterest eivät ole listalla. Niiden näkyvyyttä Google-haussa ei siis voi seurata tällä tavalla.
+Facebook, LinkedIn ja Pinterest puuttuvat listalta. Niiden hakunäkyvyyttä ei siis voi seurata tällä tavalla.
 
-## Ennen kuin aloitat
+## Mitä tarvitset ennen aloittamista?
 
 Tarkista kaksi asiaa:
 
-1. **Millä Google-tilillä omaisuus luodaan?** Omaisuus tulee sen Google-tilin alle, jolla olet kirjautunut Search Consoleen. Jos yrityksen sivusto on jo yhteisellä tai organisaation tilillä, lisää somekanavat samaan paikkaan, jotta data ei hajoa henkilökohtaisille tileille.
-2. **Pääsetkö kirjautumaan sometilille?** Omistajuus todennetaan kirjautumalla itse somepalveluun ja hyväksymällä yhteys. DNS-tietuetta tai HTML-tiedostoa ei tarvita, mutta tilin tunnukset tarvitaan.
+1. **Millä Google-tilillä omaisuus luodaan?** Omaisuus tulee sen Google-tilin alle, jolla olet kirjautunut Search Consoleen. Jos sivusto on jo yrityksen yhteisellä tilillä, lisää somekanavat samaan paikkaan. Muuten data hajoaa henkilökohtaisille tileille, ja joku lähtee talosta tunnusten kanssa.
+2. **Pääsetkö kirjautumaan sometilille?** Omistajuus todennetaan kirjautumalla somepalveluun. DNS-tietuetta tai HTML-tiedostoa ei tarvita, mutta tilin tunnukset tarvitaan.
 
-## Näin lisäät somekanavan Search Consoleen
+## Miten somekanava lisätään?
 
-Esimerkkinä on Instagram-tilin lisääminen. TikTokissa, X:ssä ja YouTubessa vaiheet ovat samat, mutta kirjautumis- ja lupanäkymät ovat kunkin palvelun omia. Painikkeiden nimet ovat englanninkielisestä käyttöliittymästä, joten suomenkielisessä Search Consolessa sanamuoto voi olla eri.
+Esimerkkinä on Instagram. TikTokissa, X:ssä ja YouTubessa vaiheet ovat samat, mutta kirjautumis- ja lupanäkymät ovat palvelujen omia. Painikkeiden nimet ovat englanninkielisestä käyttöliittymästä. Suomenkielisessä Search Consolessa sanamuoto voi olla eri.
 
 ### 1. Avaa omaisuusvalikko
 
-Avaa [Search Console](https://search.google.com/search-console) ja kirjaudu oikealla Google-tilillä. Avaa vasemman reunan omaisuusvalikko ja valitse alimpana oleva **Add property**. Sen vieressä on merkintä *New options*.
+Kirjaudu [Search Consoleen](https://search.google.com/search-console) oikealla Google-tilillä. Avaa vasemman reunan omaisuusvalikko ja valitse alimpana oleva **Add property**. Sen vieressä lukee *New options*.
 
 <figure>
 
-![Search Consolen omaisuusvalikko auki. Listan alareunassa on Add property -linkki ja sen vieressä sininen New options -merkki. Listan omaisuudet on sumennettu.](@assets/blog/search-console-lisaa-omaisuus-fi.jpeg)
+![Search Consolen omaisuusvalikko auki. Listassa on karppinen.one-verkkotunnusomaisuus, ja alareunassa on Add property -linkki ja sen vieressä sininen New options -merkki.](@assets/blog/search-console-lisaa-omaisuus-fi.jpeg)
 
-<figcaption>Add property löytyy omaisuusvalikon alareunasta. Kuvakaappaukset ovat Search Consolesta. Omaisuuksien nimet on sumennettu, ja kuvissa näkyvä tilin nimi ja profiilikuva on vaihdettu esimerkkiä varten.</figcaption>
+<figcaption>Add property löytyy omaisuusvalikon alareunasta. Kuvakaappaukset ovat Search Consolesta. Kuvissa näkyvät omaisuudet, tilin nimi ja profiilikuva on vaihdettu esimerkkiä varten.</figcaption>
 </figure>
 
 ### 2. Valitse alusta
 
-Search Console kysyy omaisuuden tyypin. Ikkunan yläosassa on verkkosivuston lisäys, ja sen alapuolella *New*-otsikon alla on neljä somealustaa. Valitse **Add** sen alustan kohdalta, jonka haluat lisätä.
+Search Console kysyy, mitä olet lisäämässä. Ylimpänä on tuttu verkkosivusto. Sen alla, *New*-otsikon alla, ovat somealustat. Valitse **Add** oikean alustan kohdalta.
 
 <figure>
 
@@ -75,7 +79,7 @@ Search Console kysyy omaisuuden tyypin. Ikkunan yläosassa on verkkosivuston lis
 
 ### 3. Hyväksy yhteys Googlen puolella
 
-Google kertoo, että omistajuus todennetaan liittämällä sometili Google-tiliin. Instagramin kohdalla Google pyytää oikeutta nähdä profiilin perustiedot. Valitse **Agree and continue**.
+Omistajuus todennetaan liittämällä sometili Google-tiliin. Instagramin kohdalla Google pyytää oikeutta nähdä profiilin perustiedot. Valitse **Agree and continue**.
 
 <figure>
 
@@ -86,7 +90,9 @@ Google kertoo, että omistajuus todennetaan liittämällä sometili Google-tilii
 
 ### 4. Kirjaudu somepalveluun ja anna lupa
 
-Seuraavaksi aukeaa somepalvelun oma kirjautumisikkuna. Kirjaudu sillä tilillä, jonka haluat lisätä, ja hyväksy käyttöoikeus. Instagramissa pyynnön lähettäjä on *Google-IG*, ja pakollinen oikeus on profiilin ja median katselu. Tarkista tässä kohdassa tilin nimi, jos hallinnoit useita tilejä.
+Seuraavaksi aukeaa somepalvelun oma kirjautumisikkuna. Kirjaudu sillä tilillä, jonka haluat lisätä, ja hyväksy käyttöoikeus. Instagramissa pyytäjä on *Google-IG*, ja pakollinen oikeus on profiilin ja median katselu.
+
+Jos hallinnoit useita tilejä, katso tilin nimi tässä kohdassa. Väärän tilin data on yllättävän uskottavan näköistä.
 
 <figure>
 
@@ -97,7 +103,7 @@ Seuraavaksi aukeaa somepalvelun oma kirjautumisikkuna. Kirjaudu sillä tilillä,
 
 ### 5. Avaa uusi omaisuus
 
-Kun omistajuus on todennettu, Search Console näyttää vahvistuksen ja tilin nimen. Valitse **Go to property**.
+Kun omistajuus on todennettu, Search Console näyttää vahvistuksen. Valitse **Go to property**.
 
 <figure>
 
@@ -106,7 +112,7 @@ Kun omistajuus on todennettu, Search Console näyttää vahvistuksen ja tilin ni
 <figcaption>Vahvistusikkunan mukaan dataa voi joutua odottamaan enintään 48 tuntia.</figcaption>
 </figure>
 
-Vahvistusikkunan mukaan dataa kertyy raportteihin enintään 48 tunnin kuluessa. Googlen ohjesivulla puhutaan muutamasta päivästä. Alussa kaaviot ovat tyhjiä tai näyttävät vain päivät, joilta dataa on jo kerätty.
+Vahvistusikkuna lupaa dataa 48 tunnin sisällä. Googlen ohjesivu puhuu muutamasta päivästä. Kumpikin tarkoittaa samaa: alussa kaaviot ovat tyhjiä, eikä se ole virhe.
 
 <figure>
 
@@ -115,21 +121,21 @@ Vahvistusikkunan mukaan dataa kertyy raportteihin enintään 48 tunnin kuluessa.
 <figcaption>Somekanavan omaisuudessa on sivustoa suppeampi valikko. Osoiterivillä näkyy sama sc-creator-profile-tunniste, jota rajapinta käyttää.</figcaption>
 </figure>
 
-**Toista vaiheet jokaiselle tilille.** Jokainen alusta ja jokainen saman alustan tili on oma omaisuutensa. Kaksi YouTube-kanavaa ja yksi Instagram-tili tarkoittavat kolmea omaisuutta.
+**Toista vaiheet jokaiselle tilille.** Jokainen tili on oma omaisuutensa, myös saman alustan sisällä. Kaksi YouTube-kanavaa ja yksi Instagram-tili ovat kolme omaisuutta.
 
-Jos olet jo ottanut käyttöön Googlen Search-profiilin, Googlen mukaan [saman alustan datan pitäisi olla jo käytettävissä](https://developers.google.com/search/blog/2026/07/platform-properties-social-video-guide) Search Consolessa.
+Jos sinulla on jo Googlen Search-profiili, Googlen mukaan [saman alustan data pitäisi löytyä Search Consolesta valmiiksi](https://developers.google.com/search/blog/2026/07/platform-properties-social-video-guide).
 
-## Pidä yhteys voimassa
+## Mitä tapahtuu, jos yhteys katkeaa?
 
-Google tarkistaa omistajuuden säännöllisesti. Jos yhteys katkeaa esimerkiksi siksi, että somepalvelun kirjautuminen vanhenee, pääsy omaisuuteen keskeytyy, kunnes todennat sen uudelleen.
+Google tarkistaa omistajuuden säännöllisesti. Jos somepalvelun kirjautuminen vanhenee, pääsy omaisuuteen katkeaa, kunnes todennat sen uudelleen.
 
-Data ei katoa. Uudelleentodennuksen jälkeen näet samat raportit, eikä dataa tarvitse kerätä alusta.
+Data ei katoa. Uudelleentodennuksen jälkeen raportit ovat ennallaan.
 
-Käytännössä tämä kannattaa kirjata siihen dokumentaatioon, jossa pidetään listaa tunnuksista ja vastuuhenkilöistä. Muuten katkos huomataan vasta, kun joku kaipaa raporttia.
+Kirjaa tämä samaan paikkaan, jossa pidät listaa tunnuksista ja vastuuhenkilöistä. Muuten katkos huomataan vasta, kun joku kaipaa raporttia kuukauden päästä.
 
-## Anna käyttöoikeus muille
+## Miten annan käyttöoikeuden muille?
 
-Somekanavan omaisuutta hallitaan samalla tavalla kuin sivuston omaisuutta. Valitse **Settings** ja sitten **Users and permissions**. **Add user** -painikkeella voit antaa oikeuden esimerkiksi kollegalle tai toimistolle. Samasta Settings-näkymästä omaisuuden voi myös poistaa.
+Samalla tavalla kuin sivustolle. Valitse **Settings** ja sitten **Users and permissions**. **Add user** -painikkeella annat oikeuden esimerkiksi kollegalle tai toimistolle. Samasta näkymästä omaisuuden voi myös poistaa.
 
 <figure>
 
@@ -138,7 +144,7 @@ Somekanavan omaisuutta hallitaan samalla tavalla kuin sivuston omaisuutta. Valit
 <figcaption>Käyttäjä lisätään sähköpostiosoitteella samaan tapaan kuin sivuston omaisuuteen.</figcaption>
 </figure>
 
-Näin tilin lisääjän ei tarvitse olla sama henkilö, joka lukee raportteja. Sometilin tunnukset tarvitaan vain todennukseen.
+Raporttien lukijan ei siis tarvitse tietää sometilin salasanaa. Tunnukset tarvitaan vain todennukseen.
 
 ## Mitä raportit näyttävät?
 
@@ -151,39 +157,49 @@ Alustaomaisuudessa on neljä näkymää:
 | Generative AI performance | Näyttökerrat Googlen generatiivisissa AI-näkymissä haussa ja Discoverissa. Näkyy vain, jos niitä on. |
 | Achievements | Klikkausmääriin perustuvat virstanpylväät. |
 
-Kaksi tulkintayksityiskohtaa Googlen ohjeesta:
+Googlen ohjeessa on kaksi kohtaa, jotka kannattaa tietää ennen kuin luvut lähtevät raporttiin:
 
 - **Videon klikkaus lasketaan klikkaukseksi**, vaikka video avautuisi Googlen omassa katselunäkymässä eikä käyttäjä siirtyisi somepalveluun.
 - **Insights-sivun luvut eivät täsmää keskenään.** Yläosan yhteenveto sisältää kaikki Google-klikkaukset, myös kuva-, video- ja uutishaun. Alempien korttien listat näyttävät vain verkkohaun liikenteen.
 
 ## Mitä raportit eivät näytä?
 
-Search Console ei korvaa somepalvelun omaa analytiikkaa. Se ei näytä katselukertoja, katseluaikaa, tykkäyksiä, kommentteja tai seuraajia somepalvelun sisällä. Esimerkiksi TikTok-videon näkyvyys TikTokissa ei näy raporteissa ollenkaan.
+Search Console ei korvaa somepalvelun omaa analytiikkaa. Katselukerrat, katseluaika, tykkäykset, kommentit ja seuraajat jäävät pois. TikTok-videon näkyvyys TikTokissa ei näy raporteissa ollenkaan.
 
-Raportissa näkyy vain se osa sisällöstä, jonka Google on löytänyt ja näyttänyt hakutuloksissa. Jos tilin julkaisut eivät näy Googlessa, raportit pysyvät tyhjinä, vaikka tili olisi somepalvelussa aktiivinen.
+Raportissa näkyy vain se sisältö, jonka Google on löytänyt ja näyttänyt. Jos julkaisut eivät näy Googlessa, raportit pysyvät tyhjinä, vaikka tili olisi somessa kuinka aktiivinen tahansa.
 
-## Rajapinta ja BigQuery
+## Saako datan BigQueryyn?
 
-Joulukuusta 2026 alkaen alustaomaisuudet ovat mukana Search Consolen rajapinnoissa ja [BigQuery-joukkoviennissä](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms):
+Saa. Joulukuusta 2026 alkaen alustaomaisuudet ovat mukana Search Consolen rajapinnoissa ja [BigQuery-joukkoviennissä](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms):
 
 - **Sites API** listaa alustaomaisuudet verkkosivustojen rinnalla. Niiden tunniste alkaa etuliitteellä `sc-creator-profile:`, ja mukana on alusta ja tilin käyttäjänimi, kun se on saatavilla.
 - **Search Analytics API** hakee alustaomaisuuden dataa samalla tavalla kuin sivuston dataa. Anna `siteUrl`-parametriksi Sites API:n palauttama tunniste.
 - **BigQuery-vienti** otetaan käyttöön alustaomaisuuden asetuksista samaan tapaan kuin sivustolle.
 
-Rajapinnan kautta omaisuuksia ei voi lisätä tai poistaa. Ne lisätään edelleen käyttöliittymässä, ja historiallinen data alkaa päivästä, jolloin omaisuus todennettiin.
+Rajapinnan kautta omaisuuksia ei voi lisätä tai poistaa. Ne lisätään käyttöliittymässä, ja data alkaa päivästä, jolloin omaisuus todennettiin. Vanhaa historiaa ei siis saa jälkikäteen.
 
-Jos raportoit jo sivuston hakudataa BigQueryssä, somekanavien liittäminen samaan näkymään on nyt mahdollista ilman käsin tehtyjä vientejä.
+Jos raportoit jo sivuston hakudataa BigQueryssä, somekanavat saa nyt samaan näkymään ilman käsin tehtyjä vientejä.
 
 ## Mihin dataa kannattaa käyttää?
 
-Googlen oma [analyysiohje](https://developers.google.com/search/blog/2026/07/platform-properties-social-video-guide) ehdottaa muun muassa näitä käyttötapoja:
+Googlen oma [analyysiohje](https://developers.google.com/search/blog/2026/07/platform-properties-social-video-guide) ehdottaa muun muassa näitä:
 
 - **Hakutermiryhmät sisältöideoiksi.** Insights-raportin nousevat ja laskevat aiheet kertovat, mitä Googlesta tulevat ihmiset etsivät.
 - **Nousujen huomaaminen.** 24 tunnin suodatin näyttää, jos tuore julkaisu saa yhtäkkiä hakuliikennettä.
 - **Vanhan sisällön uusi elämä.** Vanha video, joka alkaa taas saada näkyvyyttä, voi olla hyvä kiinnitettävä julkaisu tai jatko-osan aihe.
 - **Muutosten seuranta.** Search Consolen muistiinpanoilla voi merkitä, milloin esimerkiksi YouTube-videon otsikkoa muutettiin, ja seurata, näkyykö muutos hakudatassa.
 
-Itse lisäisin listaan yhden: vertaa sivuston ja somekanavien hakutermejä. Jos sama aihe tuo hakuliikennettä YouTubeen mutta ei sivustolle, se on vihje joko puuttuvasta sivusta tai siitä, että Google pitää videota parempana vastauksena.
+Itse lisäisin listaan yhden: vertaa sivuston ja somekanavien hakutermejä. Jos sama aihe tuo hakuliikennettä YouTubeen mutta ei sivustolle, sivustolta puuttuu ehkä sivu. Tai sitten Google pitää videota parempana vastauksena. Kumpikin on hyvä tietää.
+
+## Mitä minun kannattaa tehdä?
+
+Suositukseni on lisätä somekanavat heti, vaikka et vielä tietäisi, mitä datalla teet. Data kertyy vasta todennuksesta alkaen, eikä menneitä kuukausia saa takaisin.
+
+Lisää ne samalle Google-tilille kuin sivusto. Jos käytät BigQuery-vientiä, laita se päälle myös somekanaville.
+
+Ja kun dataa on kertynyt, kysy siltä sama kysymys kuin muultakin datalta: mitä tämä tekee bisnekselle? Klikki Instagram-julkaisuun on kiva. Klikki, josta tulee asiakas, on parempi.
+
+Mikä sinun somekanavistasi saa eniten liikennettä Googlesta? Arvaa ensin, ja katso sitten.
 
 ## Usein kysyttyä
 
