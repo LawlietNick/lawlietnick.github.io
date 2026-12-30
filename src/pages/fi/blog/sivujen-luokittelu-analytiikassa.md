@@ -137,7 +137,7 @@ Koulukuljetuksen hakemissivun pienempi katselumäärä ei sellaisenaan tarkoita,
 
 Luokittelu auttaa tunnistamaan eroja ja valitsemaan, mitä kannattaa tutkia. Eron syy selvitetään erikseen. Myös samassa ryhmässä sivuilla voi olla erilaiset käyttäjämäärät, määräajat ja asiointitavat.
 
-Sivun onnistumista arvioidaan sen tavoitteen mukaan. Päivähoidon palvelusivulla voidaan esimerkiksi selvittää, löytävätkö kävijät hakemukseen. Lajitteluohjeen lukija voi saada tarvitsemansa vastauksen suoraan sivulta. Pelkkä katselumäärä ei vastaa kumpaankaan kysymykseen, ja hakemukseen siirtymisen tutkiminen vaatii myös sitä kuvaavan mittauksen.
+Sivun onnistumista arvioidaan sen tavoitteen mukaan. Päivähoidon palvelusivulla voidaan esimerkiksi selvittää, löytävätkö kävijät hakemukseen. Lajitteluohjeen lukija voi saada tarvitsemansa vastauksen suoraan sivulta. Pelkkä katselumäärä ei vastaa kumpaankaan kysymykseen, ja hakemukseen siirtymisen tutkiminen vaatii myös sitä kuvaavan mittauksen. Entä artikkelit? Katselu kertoo, että sivu avattiin, ei sitä, luettiinko sitä. [Näin mittaat, luetaanko artikkeleitasi](/fi/blog/sisallon-kulutuksen-mittaaminen/).
 
 **Luokittelu antaa luvuille vertailukontekstin. Se ei yksin kerro, miksi sisältö toimii tietyllä tavalla.**
 

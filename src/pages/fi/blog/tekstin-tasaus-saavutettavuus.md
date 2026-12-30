@@ -247,7 +247,7 @@ Yritä löytää otsikot, avainkohdat ja seuraava toiminto muutamassa sekunnissa
 
 ### 5. Mittaa toimintaa, älä vain mieltymystä
 
-Pyydä käyttäjää etsimään tekstistä tietty tieto. Tarkkaile löytämiseen käytettyä aikaa ja virheitä. Kysymys ”kumpi näyttää paremmalta?” mittaa ulkonäkömieltymystä, ei yksin käytettävyyttä.
+Pyydä käyttäjää etsimään tekstistä tietty tieto. Tarkkaile löytämiseen käytettyä aikaa ja virheitä. Kysymys ”kumpi näyttää paremmalta?” mittaa ulkonäkömieltymystä, ei yksin käytettävyyttä. Entä kun artikkeli on jo julki? Silloin voit mitata, [pääsevätkö lukijat loppuun asti](/fi/blog/sisallon-kulutuksen-mittaaminen/).
 
 ## Suositus design systemiin
 

@@ -137,7 +137,7 @@ The smaller view count of the school transport application page does not by itse
 
 Classification helps you spot differences and choose what is worth investigating. The reason for a difference is found separately. Even within the same group, pages can have different numbers of users, deadlines and ways of handling the task.
 
-A page's success is judged by its goal. On the daycare service page you can find out, for example, whether visitors find their way to the application. A reader of a sorting guide can get the answer straight from the page. The view count alone answers neither question, and studying the move to the application also needs a measurement that describes it.
+A page's success is judged by its goal. On the daycare service page you can find out, for example, whether visitors find their way to the application. A reader of a sorting guide can get the answer straight from the page. The view count alone answers neither question, and studying the move to the application also needs a measurement that describes it. What about articles? A view tells you the page was opened, not that anyone read it. [Here is how to measure whether your articles are read](/blog/content-consumption-metrics/).
 
 **Classification gives the numbers a context for comparison. By itself it does not tell why content works the way it does.**
 

@@ -223,7 +223,7 @@ Alun ja puolivälin tapahtumat tuovat lisätietoa ongelmien selvittämiseen. Ne 
 
 Arvioitu lukukerta on edelleen arvio, joka perustuu havaittavaan käyttäytymiseen. Se ei todista, että joku luki jokaisen sanan, keskittyi koko käynnin ajan tai ymmärsi sisällön.
 
-Malli ei myöskään kerro, oliko artikkeli hyödyllinen tai saavuttiko kävijä sen, mitä tuli hakemaan. Pitkä lukuaika voi kertoa kiinnostuksesta, mutta se voi myös tarkoittaa, että sisältöä oli vaikea käyttää.
+Malli ei myöskään kerro, oliko artikkeli hyödyllinen tai saavuttiko kävijä sen, mitä tuli hakemaan. Pitkä lukuaika voi kertoa kiinnostuksesta, mutta se voi myös tarkoittaa, että sisältöä oli vaikea käyttää. Tarkista siis myös arkiset asiat, kuten se, onko leipäteksti keskitetty. [Tekstin tasaus vaikuttaa luettavuuteen](/fi/blog/tekstin-tasaus-saavutettavuus/).
 
 Mallia kannattaa käyttää sisällön kulutuksen signaalien mittaamiseen ja vertailuun, ei todisteena tarkkaavaisuudesta, ymmärtämisestä tai sisällön laadusta.
 
@@ -312,7 +312,7 @@ Hakuteoksenomaisella artikkelilla on eri tehtävä. Jos kävijä löytää tarvi
 
 Tulkitse mittareita sisällön tarkoitusta vasten. Yhdistä ne tarvittaessa johonkin olennaiseen seuraavaan toimintoon, kuten materiaalin lataamiseen, esimerkin käyttämiseen tai siirtymiseen aiheeseen liittyvään oppaaseen.
 
-Vertaa keskenään artikkeleita, joiden muoto, pituus ja yleisö ovat samankaltaisia. Pidä lukuaikaoletus samana, dokumentoi seurannan muutokset ja määritä oma lähtötasosi ennen tavoitteiden asettamista.
+Vertaa keskenään artikkeleita, joiden muoto, pituus ja yleisö ovat samankaltaisia. Raportti ei kuitenkaan tiedä, mikä sivu on artikkeli ja mistä se kertoo, ellet kerro sitä. [Luokittele siis sivut ensin](/fi/blog/sivujen-luokittelu-analytiikassa/). Pidä lukuaikaoletus samana, dokumentoi seurannan muutokset ja määritä oma lähtötasosi ennen tavoitteiden asettamista.
 
 ## Ota mittausmalli käyttöön
 

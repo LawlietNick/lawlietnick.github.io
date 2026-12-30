@@ -221,7 +221,7 @@ The start and midpoint events add diagnostic detail. They are not prerequisites 
 
 An Estimated Article Read is still an estimate based on observable behaviour. It does not prove that someone read every word, paid attention throughout the visit or understood the content.
 
-The model also does not tell you whether the article was useful or whether the visitor achieved what they came for. A long reading time can indicate interest, but it can also mean that the content was difficult to use.
+The model also does not tell you whether the article was useful or whether the visitor achieved what they came for. A long reading time can indicate interest, but it can also mean that the content was difficult to use. So check the everyday things too, such as whether the body text is centered. [Text alignment affects readability](/blog/text-alignment-accessibility/).
 
 The model is best treated as a way to measure and compare content consumption signals, not as proof of attention, comprehension or content quality.
 
@@ -309,7 +309,7 @@ A reference article has a different job. Someone who finds the command they need
 
 Interpret the metrics against the content's purpose. Where appropriate, pair them with a relevant next action, such as downloading a resource, using an example or continuing to a related guide.
 
-Compare articles with similar formats, lengths and audiences. Keep the reading-time assumption consistent, document changes to tracking and establish your own baseline before setting targets.
+Compare articles with similar formats, lengths and audiences. But your report does not know which page is an article, or what it is about, unless you tell it. [So classify your pages first](/blog/page-classification-for-website-analytics/). Keep the reading-time assumption consistent, document changes to tracking and establish your own baseline before setting targets.
 
 ## Put the measurement model into practice
 

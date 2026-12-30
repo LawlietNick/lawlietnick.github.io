@@ -222,7 +222,7 @@ Try to find the headings, key points, and next action within a few seconds. If c
 
 ### 5. Measure performance, not just preference
 
-Ask a user to find a specific piece of information in the text. Observe the time taken and any errors. The question “Which one looks better?” measures visual preference, not usability on its own.
+Ask a user to find a specific piece of information in the text. Observe the time taken and any errors. The question “Which one looks better?” measures visual preference, not usability on its own. And once the article is live? Then you can measure [whether readers make it to the end](/blog/content-consumption-metrics/).
 
 ## A recommendation for your design system
 
