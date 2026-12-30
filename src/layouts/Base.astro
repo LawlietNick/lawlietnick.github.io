@@ -298,7 +298,7 @@ const ogUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefi
                 <article class="prose" data-no-copy={fm?.category === "templates" ? "" : undefined}><Fragment set:html={articleHtml} /></article>
                 {ogUrl && (
                   <p class="print-source">
-                    {fi ? "Lähde:" : "Source:"} <a href={ogUrl}>{ogUrl}</a>
+                    {fi ? "Lähde:" : "Source:"} {ogUrl}
                   </p>
                 )}
                 {["/fi/blog/lampokartat-ja-sisaltoelementtien-seuranta", "/blog/heatmaps-and-content-element-tracking"].includes(Astro.url.pathname.replace(/\/$/, "")) ? (
