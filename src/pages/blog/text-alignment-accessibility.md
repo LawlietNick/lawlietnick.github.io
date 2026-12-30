@@ -40,8 +40,8 @@ citations:
     url: "https://www.w3.org/WAI/GL/low-vision-a11y-tf/wiki/Supplemental_Guidance%3A_Text_Justification"
   - name: "Text/Typographical Layout"
     url: "https://webaim.org/techniques/textlayout/"
-  - name: "Dyslexia Style Guide 2023"
-    url: "https://cdn.bdadyslexia.org.uk/uploads/documents/Advice/style-guide/BDA-Style-Guide-2023.pdf?v=1680084017"
+  - name: "2026 BDA Style Guide"
+    url: "https://simplebooklet.com/2026bdastyleguide"
   - name: "Why Justified (or Centered) Text is Bad for Accessibility"
     url: "https://www.boia.org/blog/why-justified-or-centered-text-is-bad-for-accessibility"
   - name: "Centered Text Is Harder to Read"
@@ -92,7 +92,7 @@ At the end of a line, the reader's eyes must return to the beginning of the next
 
 In a centered paragraph, every line begins in a different place. The extra effort is almost unnoticeable for a single line break. In a long paragraph, however, the same small search is repeated dozens of times.
 
-According to [WebAIM's guidance on typographical layout](https://webaim.org/techniques/textlayout/), left-aligned text is almost always the easiest option for left-to-right languages. The British Dyslexia Association also recommends left alignment without full justification, making line starts and endings easier to find while keeping word spacing consistent.
+According to [WebAIM's guidance on typographical layout](https://webaim.org/techniques/textlayout/), left-aligned text is almost always the easiest option for left-to-right languages. The British Dyslexia Association's 2026 style guide also recommends left-aligning text and avoiding centered text where possible.
 
 <figure>
 
@@ -164,7 +164,7 @@ In a presentation, a single centered statement can work because the speaker prov
 
 When a PDF is intended to be read, left-align the body text, keep paragraphs short, and use subheadings. Avoid overly long lines, and test the document at higher zoom levels and on a small screen.
 
-The British Dyslexia Association's guide applies the same principles for presenting text to emails, presentations, websites, and printed materials.
+The British Dyslexia Association's guide is meant for anyone creating documents, websites, or digital content, so the same alignment advice applies to PDFs.
 
 ## Accessibility and WCAG
 
@@ -253,6 +253,6 @@ When content is intended to be read, the latter is usually the right choice.
 - **W3C educational resource:** W3C Web Accessibility Initiative. [*Page Structure Tutorial*](https://www.w3.org/WAI/tutorials/page-structure/). Guidance on clear structure and presentation for web content.
 - **Informative W3C task force guidance:** Low Vision Accessibility Task Force. [*Supplemental Guidance: Text Justification*](https://www.w3.org/WAI/GL/low-vision-a11y-tf/wiki/Supplemental_Guidance%3A_Text_Justification). Supplemental guidance on centered and fully justified text; not a standalone WCAG requirement.
 - **Practical guidance from an accessibility organization:** WebAIM. [*Text/Typographical Layout*](https://webaim.org/techniques/textlayout/). Guidance on text alignment, line length, and white space.
-- **Accessibility organization style guide:** British Dyslexia Association. [*Dyslexia Style Guide 2023*](https://cdn.bdadyslexia.org.uk/uploads/documents/Advice/style-guide/BDA-Style-Guide-2023.pdf?v=1680084017). Recommendations for left alignment, line length, and document structure.
+- **Accessibility organization style guide:** British Dyslexia Association. [*2026 BDA Style Guide*](https://simplebooklet.com/2026bdastyleguide). Recommends left-aligning text, avoiding centered text where possible, and using a clear document structure.
 - **Practical expert source:** Bureau of Internet Accessibility. [*Why Justified (or Centered) Text is Bad for Accessibility*](https://www.boia.org/blog/why-justified-or-centered-text-is-bad-for-accessibility). An interpretation of the accessibility effects of centered and fully justified text.
 - **Practical expert source:** Traci Gardner. [*Centered Text Is Harder to Read*](https://tracigardner.github.io/TechComm/document-design/page--centered-text-is-harder-to-read.html). An illustration of the uneven left edge created by centered text.
