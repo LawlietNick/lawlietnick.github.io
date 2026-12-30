@@ -48,8 +48,8 @@ citations:
     url: "https://www.w3.org/WAI/GL/low-vision-a11y-tf/wiki/Supplemental_Guidance%3A_Text_Justification"
   - name: "Text/Typographical Layout"
     url: "https://webaim.org/techniques/textlayout/"
-  - name: "Dyslexia Style Guide 2023"
-    url: "https://cdn.bdadyslexia.org.uk/uploads/documents/Advice/style-guide/BDA-Style-Guide-2023.pdf?v=1680084017"
+  - name: "2026 BDA Style Guide"
+    url: "https://simplebooklet.com/2026bdastyleguide"
   - name: "Why Justified (or Centered) Text is Bad for Accessibility"
     url: "https://www.boia.org/blog/why-justified-or-centered-text-is-bad-for-accessibility"
   - name: "Centered Text Is Harder to Read"
@@ -100,7 +100,7 @@ Rivin lopussa katseen täytyy palata seuraavan rivin alkuun. Vasemmalle tasatuss
 
 Keskitetyssä kappaleessa jokainen rivi alkaa eri kohdasta. Yhden rivinvaihdon kohdalla lisätyö on lähes huomaamaton. Pitkässä kappaleessa sama pieni etsintä kuitenkin toistuu kymmeniä kertoja.
 
-[WebAIMin typografiaohjeen](https://webaim.org/techniques/textlayout/) mukaan vasemmalle tasattu teksti on lähes aina helpoin ratkaisu vasemmalta oikealle luettavissa kielissä. Myös British Dyslexia Association suosittelee vasemmalle tasausta ilman molempien reunojen tasausta, jotta rivien alut ja loput löytyvät helpommin ja sanavälit säilyvät tasaisina.
+[WebAIMin typografiaohjeen](https://webaim.org/techniques/textlayout/) mukaan vasemmalle tasattu teksti on lähes aina helpoin ratkaisu vasemmalta oikealle luettavissa kielissä. Myös British Dyslexia Associationin vuoden 2026 tyyliopas suosittelee tasaamaan tekstin vasemmalle ja välttämään keskitystä mahdollisuuksien mukaan.
 
 Dysleksian tekstimuotoilusuosituksia läpikäyvä [katsaus](https://doi.org/10.51358/id.v21i2.1189) suosittaa vasenta tasausta samasta syystä: kun rivit eivät pääty samaan kohtaan, katseen kohdistaminen helpottuu. Keskitettyä tekstiä katsaus ei käsittele suoraan, joten sen sopimattomuus on päätelmä eikä mittaustulos.
 W3C:n Low Vision Accessibility Task Force -työryhmän [täydentävä ohje](https://www.w3.org/WAI/GL/low-vision-a11y-tf/wiki/Supplemental_Guidance%3A_Text_Justification) nostaa esiin saman mekanismin. Usean rivin keskitetty teksti tekee seuraavan rivin aloituskohdasta vaihtelevan, mikä voi vaikeuttaa tasaisen lukurytmin säilyttämistä. Ohje on informatiivinen suositus, ei itsenäinen WCAG-vaatimus.
@@ -185,7 +185,7 @@ Esityksessä yksittäinen keskitetty väite voi toimia, koska puhuja tuo ympäri
 
 Kun PDF on tarkoitettu luettavaksi, tasaa leipäteksti vasemmalle, pidä kappaleet lyhyinä ja käytä väliotsikoita. Vältä liian pitkiä rivejä ja testaa dokumentti myös suurennettuna sekä pienellä näytöllä.
 
-British Dyslexia Associationin opas ulottaa samat tekstin esitystä koskevat periaatteet sähköposteihin, esityksiin, verkkosivuihin ja painettuihin materiaaleihin.
+British Dyslexia Associationin opas on tarkoitettu kaikille, jotka tekevät dokumentteja, verkkosivuja tai digitaalista sisältöä, joten sama tasausohje koskee myös PDF-tiedostoja.
 
 ## Saavutettavuus ja WCAG
 
@@ -285,7 +285,7 @@ Keskitetty teksti toimii lyhyissä, erillisissä elementeissä, joiden tehtävä
 
 - **Saavutettavuusorganisaation käytännön ohje:** WebAIM. <a href="https://webaim.org/techniques/textlayout/" lang="en" hreflang="en"><em>Text/Typographical Layout</em></a>. Ohje tekstin tasauksesta, rivin pituudesta ja tyhjästä tilasta.
 
-- **Saavutettavuusorganisaation tyyliopas:** British Dyslexia Association. <a href="https://cdn.bdadyslexia.org.uk/uploads/documents/Advice/style-guide/BDA-Style-Guide-2023.pdf?v=1680084017" lang="en" hreflang="en"><em>Dyslexia Style Guide 2023</em></a>. Suosituksia vasemmalle tasauksesta, rivin pituudesta ja dokumentin rakenteesta.
+- **Saavutettavuusorganisaation tyyliopas:** British Dyslexia Association. <a href="https://simplebooklet.com/2026bdastyleguide" lang="en" hreflang="en"><em>2026 BDA Style Guide</em></a>. Suosittelee tasaamaan tekstin vasemmalle, välttämään keskitystä mahdollisuuksien mukaan ja käyttämään selkeää rakennetta.
 
 - **Käytännön asiantuntijalähde:** Bureau of Internet Accessibility. <a href="https://www.boia.org/blog/why-justified-or-centered-text-is-bad-for-accessibility" lang="en" hreflang="en"><em>Why Justified (or Centered) Text is Bad for Accessibility</em></a>. Tulkinta keskitetyn ja molempiin reunoihin tasatun tekstin saavutettavuusvaikutuksista.
 
